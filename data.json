@@ -1,43 +1,2303 @@
 {
-  "schema": 1,
+  "schema": 2,
+  "updated": 1796435430,
+  "primaryCharacter": "Kinato",
+  "characters": [
+    {
+      "character": "Kinato",
+      "realm": "Tyrnth",
+      "faction": "Horde",
+      "classKey": "DRUID",
+      "updated": 1796435430,
+      "bagsUpdated": 1796435428,
+      "bankUpdated": null,
+      "addonVersion": "1.0.0",
+      "professions": [
+        {
+          "name": "Alchemy",
+          "skillId": 3,
+          "level": 300,
+          "maxLevel": 300,
+          "secondary": false,
+          "scannedAt": 1796435428,
+          "recipes": [
+            {
+              "spellId": 1230564,
+              "category": "Camping",
+              "itemId": 279956,
+              "name": "Mana Well",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 11473,
+              "category": "Reagents",
+              "itemId": 9210,
+              "name": "Ghost Dye",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Ghost Mushroom",
+                  "itemId": 8845
+                },
+                {
+                  "name": "Purple Dye",
+                  "count": 1,
+                  "itemId": 4342
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 1249632,
+              "category": "Reagents",
+              "itemId": 249431,
+              "name": "Viridian Dye",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Stranglevine",
+                  "itemId": 249274
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11456,
+              "category": "Reagents",
+              "itemId": 9061,
+              "name": "Goblin Rocket Fuel",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Firebloom",
+                  "itemId": 4625
+                },
+                {
+                  "count": 1,
+                  "name": "Volatile Rum",
+                  "itemId": 9260
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 17551,
+              "category": "Reagents",
+              "itemId": 13423,
+              "name": "Stonescale Oil",
+              "reagents": [
+                {
+                  "name": "Stonescale Eel",
+                  "count": 1,
+                  "itemId": 13422
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7837,
+              "category": "Reagents",
+              "itemId": 6371,
+              "name": "Fire Oil",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Firefin Snapper",
+                  "itemId": 6359,
+                  "icon": "inv_misc_monsterhead_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1249631,
+              "category": "Reagents",
+              "itemId": 249430,
+              "name": "Magenta Dye",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Rosecap",
+                  "itemId": 249424,
+                  "icon": "inv_scroll_03"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7836,
+              "category": "Reagents",
+              "itemId": 6370,
+              "name": "Blackmouth Oil",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Oily Blackmouth",
+                  "itemId": 6358,
+                  "icon": "inv_misc_monsterhead_04"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ],
+              "icon": "inv_drink_12"
+            },
+            {
+              "spellId": 1249630,
+              "category": "Reagents",
+              "itemId": 249409,
+              "name": "Cerulean Dye",
+              "reagents": [
+                {
+                  "name": "Frilled Lichen",
+                  "count": 2,
+                  "itemId": 249399,
+                  "icon": "inv_scroll_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1249633,
+              "category": "Reagents",
+              "itemId": 249410,
+              "name": "Sulfuric Acid",
+              "reagents": [
+                {
+                  "name": "Pyrite",
+                  "count": 2,
+                  "itemId": 249391,
+                  "icon": "inv_scroll_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 17553,
+              "category": "Recovery Potions",
+              "itemId": 13443,
+              "name": "Superior Mana Potion",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Sungrass",
+                  "itemId": 8838
+                },
+                {
+                  "count": 2,
+                  "name": "Blindweed",
+                  "itemId": 8839
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 15833,
+              "category": "Recovery Potions",
+              "itemId": 12190,
+              "name": "Dreamless Sleep Potion",
+              "reagents": [
+                {
+                  "count": 3,
+                  "name": "Purple Lotus",
+                  "itemId": 8831
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11448,
+              "category": "Recovery Potions",
+              "itemId": 6149,
+              "name": "Greater Mana Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Khadgar's Whisker",
+                  "itemId": 3358,
+                  "icon": "inv_misc_herb_08"
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 11458,
+              "category": "Recovery Potions",
+              "itemId": 9144,
+              "name": "Wildvine Potion",
+              "reagents": [
+                {
+                  "name": "Wildvine",
+                  "count": 1,
+                  "itemId": 8153
+                },
+                {
+                  "count": 1,
+                  "name": "Purple Lotus",
+                  "itemId": 8831
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 3452,
+              "category": "Recovery Potions",
+              "itemId": 3827,
+              "name": "Mana Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Stranglekelp",
+                  "itemId": 3820,
+                  "icon": "inv_misc_herb_11"
+                },
+                {
+                  "count": 1,
+                  "name": "Kingsblood",
+                  "itemId": 3356,
+                  "icon": "inv_misc_herb_03"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3173,
+              "category": "Recovery Potions",
+              "itemId": 3385,
+              "name": "Lesser Mana Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Mageroyal",
+                  "itemId": 785,
+                  "icon": "inv_jewelry_talisman_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Stranglekelp",
+                  "itemId": 3820,
+                  "icon": "inv_misc_herb_11"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 2332,
+              "category": "Recovery Potions",
+              "itemId": 2456,
+              "name": "Minor Rejuvenation Potion",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Mageroyal",
+                  "itemId": 785,
+                  "icon": "inv_jewelry_talisman_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 2331,
+              "category": "Recovery Potions",
+              "itemId": 2455,
+              "name": "Minor Mana Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Mageroyal",
+                  "itemId": 785,
+                  "icon": "inv_jewelry_talisman_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3175,
+              "category": "Potions",
+              "itemId": 3387,
+              "name": "Limited Invulnerability Potion",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Blindweed",
+                  "itemId": 8839
+                },
+                {
+                  "count": 1,
+                  "name": "Ghost Mushroom",
+                  "itemId": 8845
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 1251753,
+              "category": "Potions",
+              "itemId": 250955,
+              "name": "Potion of Beast Slaying",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Gromsblood",
+                  "itemId": 8846
+                },
+                {
+                  "count": 2,
+                  "name": "Plaguebloom",
+                  "itemId": 13466
+                },
+                {
+                  "count": 1,
+                  "name": "Imbued Vial",
+                  "itemId": 18256
+                }
+              ]
+            },
+            {
+              "spellId": 4942,
+              "category": "Potions",
+              "itemId": 4623,
+              "name": "Lesser Stoneshield Potion",
+              "reagents": [
+                {
+                  "name": "Mithril Ore",
+                  "count": 1,
+                  "itemId": 3858
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 11453,
+              "category": "Potions",
+              "itemId": 9036,
+              "name": "Magic Resistance Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Khadgar's Whisker",
+                  "itemId": 3358,
+                  "icon": "inv_misc_herb_08"
+                },
+                {
+                  "count": 1,
+                  "name": "Purple Lotus",
+                  "itemId": 8831
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11451,
+              "category": "Potions",
+              "itemId": 8956,
+              "name": "Oil of Immolation",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Firebloom",
+                  "itemId": 4625
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 7259,
+              "category": "Potions",
+              "itemId": 6052,
+              "name": "Nature Protection Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Liferoot",
+                  "itemId": 3357,
+                  "icon": "inv_misc_root_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Stranglekelp",
+                  "itemId": 3820,
+                  "icon": "inv_misc_herb_11"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3448,
+              "category": "Potions",
+              "itemId": 3823,
+              "name": "Lesser Invisibility Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Fadeleaf",
+                  "itemId": 3818
+                },
+                {
+                  "count": 1,
+                  "name": "Wild Steelbloom",
+                  "itemId": 3355,
+                  "icon": "inv_misc_flower_01"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 6624,
+              "category": "Potions",
+              "itemId": 5634,
+              "name": "Free Action Potion",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Blackmouth Oil",
+                  "itemId": 6370,
+                  "icon": "inv_drink_12"
+                },
+                {
+                  "count": 1,
+                  "name": "Stranglekelp",
+                  "itemId": 3820,
+                  "icon": "inv_misc_herb_11"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7256,
+              "category": "Potions",
+              "itemId": 6048,
+              "name": "Shadow Protection Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Grave Moss",
+                  "itemId": 3369
+                },
+                {
+                  "count": 1,
+                  "name": "Kingsblood",
+                  "itemId": 3356,
+                  "icon": "inv_misc_herb_03"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3172,
+              "category": "Potions",
+              "itemId": 3384,
+              "name": "Minor Magic Resistance Potion",
+              "reagents": [
+                {
+                  "count": 3,
+                  "name": "Mageroyal",
+                  "itemId": 785,
+                  "icon": "inv_jewelry_talisman_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Wild Steelbloom",
+                  "itemId": 3355,
+                  "icon": "inv_misc_flower_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7255,
+              "category": "Potions",
+              "itemId": 6051,
+              "name": "Holy Protection Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Bruiseweed",
+                  "itemId": 2453,
+                  "icon": "inv_misc_herb_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Swiftthistle",
+                  "itemId": 2452,
+                  "icon": "inv_misc_herb_04"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7841,
+              "category": "Potions",
+              "itemId": 6372,
+              "name": "Swim Speed Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Swiftthistle",
+                  "itemId": 2452,
+                  "icon": "inv_misc_herb_04"
+                },
+                {
+                  "count": 1,
+                  "name": "Blackmouth Oil",
+                  "itemId": 6370,
+                  "icon": "inv_drink_12"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1251737,
+              "category": "Potions",
+              "itemId": 250940,
+              "name": "Frenzy Potion",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Fadeleaf",
+                  "itemId": 3818
+                },
+                {
+                  "count": 2,
+                  "name": "Briarthorn",
+                  "itemId": 2450,
+                  "icon": "inv_misc_root_01"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 2335,
+              "category": "Potions",
+              "itemId": 2459,
+              "name": "Swiftness Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Swiftthistle",
+                  "itemId": 2452,
+                  "icon": "inv_misc_herb_04"
+                },
+                {
+                  "count": 1,
+                  "name": "Briarthorn",
+                  "itemId": 2450,
+                  "icon": "inv_misc_root_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 6617,
+              "category": "Potions",
+              "itemId": 5631,
+              "name": "Rage Potion",
+              "reagents": [
+                {
+                  "name": "Sharp Claw",
+                  "count": 1,
+                  "itemId": 5635,
+                  "icon": "inv_misc_monsterclaw_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Briarthorn",
+                  "itemId": 2450,
+                  "icon": "inv_misc_root_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1251736,
+              "category": "Potions",
+              "itemId": 250939,
+              "name": "Lesser Frenzy Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Briarthorn",
+                  "itemId": 2450,
+                  "icon": "inv_misc_root_01"
+                },
+                {
+                  "count": 2,
+                  "name": "Earthroot",
+                  "itemId": 2449,
+                  "icon": "inv_misc_herb_07"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1251730,
+              "category": "Potions",
+              "itemId": 250933,
+              "name": "Lesser Spellblasting Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Mageroyal",
+                  "itemId": 785,
+                  "icon": "inv_jewelry_talisman_03"
+                },
+                {
+                  "count": 2,
+                  "name": "Silverleaf",
+                  "itemId": 765,
+                  "icon": "inv_misc_herb_10"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1251742,
+              "category": "Potions",
+              "itemId": 250945,
+              "name": "Lesser Mender's Potion",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Kingsblood",
+                  "itemId": 3356,
+                  "icon": "inv_misc_herb_03"
+                },
+                {
+                  "count": 2,
+                  "name": "Liferoot",
+                  "itemId": 3357,
+                  "icon": "inv_misc_root_02"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1251729,
+              "category": "Potions",
+              "itemId": 250932,
+              "name": "Minor Spellblasting Potion",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Silverleaf",
+                  "itemId": 765,
+                  "icon": "inv_misc_herb_10"
+                },
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 17554,
+              "category": "Elixirs",
+              "itemId": 13445,
+              "name": "Elixir of Greater Defense",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Stonescale Oil",
+                  "itemId": 13423
+                },
+                {
+                  "count": 1,
+                  "name": "Sungrass",
+                  "itemId": 8838
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 26277,
+              "category": "Elixirs",
+              "itemId": 21546,
+              "name": "Elixir of Holy Power",
+              "reagents": [
+                {
+                  "count": 3,
+                  "name": "Fire Oil",
+                  "itemId": 6371
+                },
+                {
+                  "count": 3,
+                  "name": "Firebloom",
+                  "itemId": 4625
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11476,
+              "category": "Elixirs",
+              "itemId": 9264,
+              "name": "Elixir of Shadow Power",
+              "reagents": [
+                {
+                  "count": 3,
+                  "name": "Ghost Mushroom",
+                  "itemId": 8845
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11477,
+              "category": "Elixirs",
+              "itemId": 9224,
+              "name": "Potion of Demon Slaying",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Gromsblood",
+                  "itemId": 8846
+                },
+                {
+                  "count": 1,
+                  "name": "Ghost Mushroom",
+                  "itemId": 8845
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11472,
+              "category": "Elixirs",
+              "itemId": 9206,
+              "name": "Elixir of Greater Strength",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Sungrass",
+                  "itemId": 8838
+                },
+                {
+                  "count": 1,
+                  "name": "Gromsblood",
+                  "itemId": 8846
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11467,
+              "category": "Elixirs",
+              "itemId": 9187,
+              "name": "Elixir of Greater Agility",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Sungrass",
+                  "itemId": 8838
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11461,
+              "category": "Elixirs",
+              "itemId": 9155,
+              "name": "Arcane Elixir",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Blindweed",
+                  "itemId": 8839
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11465,
+              "category": "Elixirs",
+              "itemId": 9179,
+              "name": "Elixir of Greater Intellect",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Blindweed",
+                  "itemId": 8839
+                },
+                {
+                  "count": 1,
+                  "name": "Khadgar's Whisker",
+                  "itemId": 3358,
+                  "icon": "inv_misc_herb_08"
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11450,
+              "category": "Elixirs",
+              "itemId": 8951,
+              "name": "Elixir of Defense",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Wild Steelbloom",
+                  "itemId": 3355,
+                  "icon": "inv_misc_flower_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 11449,
+              "category": "Elixirs",
+              "itemId": 8949,
+              "name": "Elixir of Agility",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Stranglekelp",
+                  "itemId": 3820,
+                  "icon": "inv_misc_herb_11"
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3450,
+              "category": "Elixirs",
+              "itemId": 3825,
+              "name": "Elixir of Lesser Fortitude",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Wild Steelbloom",
+                  "itemId": 3355,
+                  "icon": "inv_misc_flower_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3188,
+              "category": "Elixirs",
+              "itemId": 3391,
+              "name": "Elixir of Ogre Strength",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Earthroot",
+                  "itemId": 2449,
+                  "icon": "inv_misc_herb_07"
+                },
+                {
+                  "count": 1,
+                  "name": "Kingsblood",
+                  "itemId": 3356,
+                  "icon": "inv_misc_herb_03"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7845,
+              "category": "Elixirs",
+              "itemId": 6373,
+              "name": "Elixir of Fire Power",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Fire Oil",
+                  "itemId": 6371
+                },
+                {
+                  "count": 1,
+                  "name": "Kingsblood",
+                  "itemId": 3356,
+                  "icon": "inv_misc_herb_03"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3177,
+              "category": "Elixirs",
+              "itemId": 3389,
+              "name": "Elixir of Lesser Defense",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Wild Steelbloom",
+                  "itemId": 3355,
+                  "icon": "inv_misc_flower_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Stranglekelp",
+                  "itemId": 3820,
+                  "icon": "inv_misc_herb_11"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3176,
+              "category": "Elixirs",
+              "itemId": 3388,
+              "name": "Lesser Troll's Blood Elixir",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Bruiseweed",
+                  "itemId": 2453,
+                  "icon": "inv_misc_herb_01"
+                },
+                {
+                  "count": 2,
+                  "name": "Briarthorn",
+                  "itemId": 2450,
+                  "icon": "inv_misc_root_01"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ],
+              "icon": "inv_potion_78"
+            },
+            {
+              "spellId": 3171,
+              "category": "Elixirs",
+              "itemId": 3383,
+              "name": "Elixir of Wisdom",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Mageroyal",
+                  "itemId": 785,
+                  "icon": "inv_jewelry_talisman_03"
+                },
+                {
+                  "count": 2,
+                  "name": "Briarthorn",
+                  "itemId": 2450,
+                  "icon": "inv_misc_root_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 8240,
+              "category": "Elixirs",
+              "itemId": 6662,
+              "name": "Elixir of Giant Growth",
+              "reagents": [
+                {
+                  "name": "Deviate Fish",
+                  "count": 1,
+                  "itemId": 6522,
+                  "icon": "inv_misc_monsterhead_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Earthroot",
+                  "itemId": 2449,
+                  "icon": "inv_misc_herb_07"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1250795,
+              "category": "Elixirs",
+              "itemId": 250346,
+              "name": "Elixir of Spirit",
+              "reagents": [
+                {
+                  "count": 3,
+                  "name": "Khadgar's Whisker",
+                  "itemId": 3358,
+                  "icon": "inv_misc_herb_08"
+                },
+                {
+                  "count": 1,
+                  "name": "Kingsblood",
+                  "itemId": 3356,
+                  "icon": "inv_misc_herb_03"
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3230,
+              "category": "Elixirs",
+              "itemId": 2457,
+              "name": "Elixir of Minor Agility",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Swiftthistle",
+                  "itemId": 2452,
+                  "icon": "inv_misc_herb_04"
+                },
+                {
+                  "count": 1,
+                  "name": "Silverleaf",
+                  "itemId": 765,
+                  "icon": "inv_misc_herb_10"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 2334,
+              "category": "Elixirs",
+              "itemId": 2458,
+              "name": "Elixir of Minor Fortitude",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Earthroot",
+                  "itemId": 2449,
+                  "icon": "inv_misc_herb_07"
+                },
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3170,
+              "category": "Elixirs",
+              "itemId": 3382,
+              "name": "Minor Troll's Blood Elixir",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 2,
+                  "name": "Earthroot",
+                  "itemId": 2449,
+                  "icon": "inv_misc_herb_07"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7183,
+              "category": "Elixirs",
+              "itemId": 5997,
+              "name": "Elixir of Minor Defense",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Silverleaf",
+                  "itemId": 765,
+                  "icon": "inv_misc_herb_10"
+                },
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ],
+              "icon": "inv_potion_63"
+            },
+            {
+              "spellId": 2329,
+              "category": "Elixirs",
+              "itemId": 2454,
+              "name": "Elixir of Minor Strength",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Earthroot",
+                  "itemId": 2449,
+                  "icon": "inv_misc_herb_07"
+                },
+                {
+                  "count": 1,
+                  "name": "Silverleaf",
+                  "itemId": 765,
+                  "icon": "inv_misc_herb_10"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1250789,
+              "category": "Elixirs",
+              "itemId": 250340,
+              "name": "Lesser Mageblood Elixir",
+              "reagents": [
+                {
+                  "count": 3,
+                  "name": "Kingsblood",
+                  "itemId": 3356,
+                  "icon": "inv_misc_herb_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1250779,
+              "category": "Elixirs",
+              "itemId": 250330,
+              "name": "Minor Cleric's Elixir",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Mageroyal",
+                  "itemId": 785,
+                  "icon": "inv_jewelry_talisman_03"
+                },
+                {
+                  "count": 1,
+                  "name": "Bruiseweed",
+                  "itemId": 2453,
+                  "icon": "inv_misc_herb_01"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1250793,
+              "category": "Elixirs",
+              "itemId": 250344,
+              "name": "Elixir of Minor Spirit",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Earthroot",
+                  "itemId": 2449,
+                  "icon": "inv_misc_herb_07"
+                },
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1245250,
+              "category": "Elixirs",
+              "itemId": 247755,
+              "name": "Elixir of Minor Force",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Silverleaf",
+                  "itemId": 765,
+                  "icon": "inv_misc_herb_10"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 1245246,
+              "category": "Elixirs",
+              "itemId": 247754,
+              "name": "Minor Arcane Elixir",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Peacebloom",
+                  "itemId": 2447,
+                  "icon": "inv_misc_flower_02"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 11478,
+              "category": "Draughts",
+              "itemId": 9233,
+              "name": "Draught of Detect Demon",
+              "reagents": [
+                {
+                  "count": 2,
+                  "name": "Gromsblood",
+                  "itemId": 8846
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 11460,
+              "category": "Draughts",
+              "itemId": 9154,
+              "name": "Draught of Detect Undead",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Arthas' Tears",
+                  "itemId": 8836
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 22808,
+              "category": "Draughts",
+              "itemId": 18294,
+              "name": "Draught of Greater Water Breathing",
+              "reagents": [
+                {
+                  "name": "Ichor of Undeath",
+                  "count": 1,
+                  "itemId": 7972
+                },
+                {
+                  "count": 2,
+                  "name": "Purple Lotus",
+                  "itemId": 8831
+                },
+                {
+                  "name": "Crystal Vial",
+                  "count": 1,
+                  "itemId": 8925
+                }
+              ]
+            },
+            {
+              "spellId": 12609,
+              "category": "Draughts",
+              "itemId": 10592,
+              "name": "Catseye Draught",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Goldthorn",
+                  "itemId": 3821
+                },
+                {
+                  "count": 1,
+                  "name": "Fadeleaf",
+                  "itemId": 3818
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 3453,
+              "category": "Draughts",
+              "itemId": 3828,
+              "name": "Draught of Detect Lesser Invisibility",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Khadgar's Whisker",
+                  "itemId": 3358,
+                  "icon": "inv_misc_herb_08"
+                },
+                {
+                  "count": 1,
+                  "name": "Fadeleaf",
+                  "itemId": 3818
+                },
+                {
+                  "name": "Leaded Vial",
+                  "count": 1,
+                  "itemId": 3372,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 7179,
+              "category": "Draughts",
+              "itemId": 5996,
+              "name": "Draught of Water Breathing",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Stranglekelp",
+                  "itemId": 3820,
+                  "icon": "inv_misc_herb_11"
+                },
+                {
+                  "count": 2,
+                  "name": "Blackmouth Oil",
+                  "itemId": 6370,
+                  "icon": "inv_drink_12"
+                },
+                {
+                  "count": 1,
+                  "name": "Empty Vial",
+                  "itemId": 3371,
+                  "icon": "inv_drink_06"
+                }
+              ]
+            },
+            {
+              "spellId": 11480,
+              "category": "Lesser Transmutations",
+              "itemId": 6037,
+              "name": "Truesilver Bar",
+              "reagents": [
+                {
+                  "name": "Mithril Bar",
+                  "count": 1,
+                  "itemId": 3860
+                }
+              ]
+            },
+            {
+              "spellId": 11479,
+              "category": "Lesser Transmutations",
+              "itemId": 3577,
+              "name": "Gold Bar",
+              "reagents": [
+                {
+                  "name": "Iron Bar",
+                  "count": 1,
+                  "itemId": 3575
+                }
+              ]
+            },
+            {
+              "spellId": 1317279,
+              "category": "Greater Transmutations",
+              "itemId": 251290,
+              "name": "Legionite Bar",
+              "reagents": [
+                {
+                  "name": "Heavy Thorium Bar",
+                  "count": 1,
+                  "itemId": 251291
+                },
+                {
+                  "name": "Fel Crystal",
+                  "count": 1,
+                  "itemId": 248819
+                }
+              ]
+            },
+            {
+              "spellId": 17187,
+              "category": "Greater Transmutations",
+              "itemId": 12360,
+              "name": "Arcanite Bar",
+              "reagents": [
+                {
+                  "count": 1,
+                  "name": "Thorium Bar",
+                  "itemId": 12359
+                },
+                {
+                  "name": "Arcane Crystal",
+                  "count": 1,
+                  "itemId": 12363
+                }
+              ]
+            },
+            {
+              "spellId": 11459,
+              "category": "Miscellaneous",
+              "itemId": 9149,
+              "name": "Philosopher's Stone",
+              "reagents": [
+                {
+                  "name": "Iron Bar",
+                  "count": 4,
+                  "itemId": 3575
+                },
+                {
+                  "name": "Black Vitriol",
+                  "count": 1,
+                  "itemId": 9262
+                },
+                {
+                  "count": 4,
+                  "name": "Purple Lotus",
+                  "itemId": 8831
+                },
+                {
+                  "count": 4,
+                  "name": "Firebloom",
+                  "itemId": 4625
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "materials": [
+        {
+          "bagCount": 1,
+          "name": "A Mangled Journal",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 11116
+        },
+        {
+          "bagCount": 1,
+          "name": "Arthas' Tears",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 8836
+        },
+        {
+          "bagCount": 4,
+          "name": "Ashwood Seed",
+          "bankCount": 0,
+          "count": 4,
+          "itemId": 17036
+        },
+        {
+          "bagCount": 1,
+          "name": "Bear Flank",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 11409
+        },
+        {
+          "bagCount": 1,
+          "name": "Big-Belly Belt",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 286429,
+          "icon": "inv_belt_05"
+        },
+        {
+          "bagCount": 1,
+          "name": "Bloodcap",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 22434
+        },
+        {
+          "bagCount": 2,
+          "name": "Bloodpetal Sprout",
+          "bankCount": 0,
+          "count": 2,
+          "itemId": 11315
+        },
+        {
+          "bagCount": 3,
+          "name": "Blue Power Crystal",
+          "bankCount": 0,
+          "count": 3,
+          "itemId": 11184
+        },
+        {
+          "bagCount": 1,
+          "name": "Box of Empty Vials",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 10695
+        },
+        {
+          "bagCount": 1,
+          "name": "Captain's Key",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 9249
+        },
+        {
+          "bagCount": 1,
+          "name": "Curled Map Parchment",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 11105
+        },
+        {
+          "bagCount": 1,
+          "name": "Damaged Blue Crystal",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 280417
+        },
+        {
+          "bagCount": 1,
+          "name": "Document Box",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 274041
+        },
+        {
+          "bagCount": 1,
+          "name": "Dragonbreath Chili",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 12217
+        },
+        {
+          "bagCount": 9,
+          "name": "Dreamfoil",
+          "bankCount": 0,
+          "count": 9,
+          "itemId": 13463
+        },
+        {
+          "bagCount": 1,
+          "name": "Egg of Hakkar",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 10465
+        },
+        {
+          "bagCount": 25,
+          "name": "Elixir of Greater Defense",
+          "bankCount": 0,
+          "count": 25,
+          "itemId": 13445
+        },
+        {
+          "bagCount": 1,
+          "name": "Faded Photograph",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 11108
+        },
+        {
+          "bagCount": 2,
+          "name": "Golden Sansam",
+          "bankCount": 0,
+          "count": 2,
+          "itemId": 13464
+        },
+        {
+          "bagCount": 2,
+          "name": "Gorishi Sting",
+          "bankCount": 0,
+          "count": 2,
+          "itemId": 22435
+        },
+        {
+          "bagCount": 5,
+          "name": "Green Power Crystal",
+          "bankCount": 0,
+          "count": 5,
+          "itemId": 11185
+        },
+        {
+          "bagCount": 2,
+          "name": "Green Silk Pack",
+          "bankCount": 0,
+          "count": 2,
+          "itemId": 5764
+        },
+        {
+          "bagCount": 1,
+          "name": "Hearthstone",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 6948,
+          "icon": "inv_misc_rune_01"
+        },
+        {
+          "bagCount": 1,
+          "name": "Intact Limbs",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 268580,
+          "icon": "inv_scroll_03"
+        },
+        {
+          "bagCount": 14,
+          "name": "Iron Bar",
+          "bankCount": 0,
+          "count": 14,
+          "itemId": 3575
+        },
+        {
+          "bagCount": 1,
+          "name": "Jinxed Hoodoo Kilt",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 9474,
+          "icon": "inv_pants_05"
+        },
+        {
+          "bagCount": 1,
+          "name": "Laminated Scale Circlet",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 8752
+        },
+        {
+          "bagCount": 1,
+          "name": "Lamora's Key",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 268520
+        },
+        {
+          "bagCount": 1,
+          "name": "Large Compass",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 11104
+        },
+        {
+          "bagCount": 1,
+          "name": "Large Trophy Paw",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 4584
+        },
+        {
+          "bagCount": 1,
+          "name": "Lion-headed Key",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 11106
+        },
+        {
+          "bagCount": 4,
+          "name": "Mageweave Cloth",
+          "bankCount": 0,
+          "count": 4,
+          "itemId": 4338
+        },
+        {
+          "bagCount": 32,
+          "name": "Morning Glory Dew",
+          "bankCount": 0,
+          "count": 32,
+          "itemId": 8766
+        },
+        {
+          "bagCount": 2,
+          "name": "Mountain Silversage",
+          "bankCount": 0,
+          "count": 2,
+          "itemId": 13465
+        },
+        {
+          "bagCount": 1,
+          "name": "Pendant of Myzrael",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 4614,
+          "icon": "inv_jewelry_necklace_07"
+        },
+        {
+          "bagCount": 1,
+          "name": "Philosopher's Stone",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 9149
+        },
+        {
+          "bagCount": 5,
+          "name": "Potion of Beast Slaying",
+          "bankCount": 0,
+          "count": 5,
+          "itemId": 250955
+        },
+        {
+          "bagCount": 1,
+          "name": "Praetorian Gloves",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 15184,
+          "icon": "inv_gauntlets_29"
+        },
+        {
+          "bagCount": 1,
+          "name": "Rageclaw Bracers",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 15380,
+          "icon": "inv_bracer_16"
+        },
+        {
+          "bagCount": 1,
+          "name": "Ranger Tunic",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 7477,
+          "icon": "inv_chest_leather_08"
+        },
+        {
+          "bagCount": 1,
+          "name": "Resplendent Cloak",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 14321,
+          "icon": "inv_misc_cape_08"
+        },
+        {
+          "bagCount": 1,
+          "name": "Righteous Boots",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 10068,
+          "icon": "inv_boots_01"
+        },
+        {
+          "bagCount": 1,
+          "name": "Ring of Subtlety",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 19038,
+          "icon": "inv_jewelry_ring_03"
+        },
+        {
+          "bagCount": 5,
+          "name": "Ritual Candle",
+          "bankCount": 0,
+          "count": 5,
+          "itemId": 12924
+        },
+        {
+          "bagCount": 20,
+          "name": "Roasted Quail",
+          "bankCount": 0,
+          "count": 20,
+          "itemId": 8952
+        },
+        {
+          "bagCount": 5,
+          "name": "Runecloth",
+          "bankCount": 0,
+          "count": 5,
+          "itemId": 14047
+        },
+        {
+          "bagCount": 1,
+          "name": "Scroll of Agility III",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 4425
+        },
+        {
+          "bagCount": 2,
+          "name": "Silk Cloth",
+          "bankCount": 0,
+          "count": 2,
+          "itemId": 4306,
+          "icon": "inv_fabric_silk_01"
+        },
+        {
+          "bagCount": 1,
+          "name": "Snake Hoop",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 6750,
+          "icon": "inv_jewelry_ring_06"
+        },
+        {
+          "bagCount": 1,
+          "name": "Thaumaturgist Staff",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 15275,
+          "icon": "inv_staff_03"
+        },
+        {
+          "bagCount": 1,
+          "name": "Torch of Retribution",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 10515
+        },
+        {
+          "bagCount": 8,
+          "name": "Un'Goro Soil",
+          "bankCount": 0,
+          "count": 8,
+          "itemId": 11018
+        },
+        {
+          "bagCount": 20,
+          "name": "Wild Berries",
+          "bankCount": 0,
+          "count": 20,
+          "itemId": 17021
+        },
+        {
+          "bagCount": 1,
+          "name": "Wild Leather Helmet",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 8214,
+          "icon": "inv_helmet_10"
+        },
+        {
+          "bagCount": 1,
+          "name": "Wild Leather Shoulders",
+          "bankCount": 0,
+          "count": 1,
+          "itemId": 8210,
+          "icon": "inv_shoulder_18"
+        },
+        {
+          "bagCount": 2,
+          "name": "Wild Steelbloom",
+          "bankCount": 0,
+          "count": 2,
+          "itemId": 3355,
+          "icon": "inv_misc_flower_01"
+        },
+        {
+          "bagCount": 17,
+          "name": "Windblossom Berries",
+          "bankCount": 0,
+          "count": 17,
+          "itemId": 11950
+        }
+      ],
+      "professionSkill": {
+        "Cooking": {
+          "isSecondary": true,
+          "level": 8,
+          "maxLevel": 75,
+          "skillLine": 185
+        },
+        "Alchemy": {
+          "isSecondary": false,
+          "level": 300,
+          "maxLevel": 300,
+          "skillLine": 171
+        },
+        "Herbalism": {
+          "isSecondary": false,
+          "level": 300,
+          "maxLevel": 300,
+          "skillLine": 182
+        },
+        "First Aid": {
+          "isSecondary": true,
+          "level": 25,
+          "maxLevel": 75,
+          "skillLine": 129
+        },
+        "Fishing": {
+          "isSecondary": true,
+          "level": 1,
+          "maxLevel": 75,
+          "skillLine": 356
+        }
+      }
+    }
+  ],
   "character": "Kinato",
-  "realm": "",
+  "realm": "Tyrnth",
   "faction": "Horde",
   "classKey": "DRUID",
-  "updated": 1795449976,
   "professions": [
     {
       "name": "Alchemy",
       "skillId": 3,
-      "level": 278,
+      "level": 300,
       "maxLevel": 300,
       "secondary": false,
+      "scannedAt": 1796435428,
       "recipes": [
         {
-          "name": "Mana Well",
           "spellId": 1230564,
+          "category": "Camping",
+          "itemId": 279956,
+          "name": "Mana Well",
           "reagents": [
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Ghost Dye",
           "spellId": 11473,
+          "category": "Reagents",
+          "itemId": 9210,
+          "name": "Ghost Dye",
           "reagents": [
             {
-              "name": "Ghost Mushroom",
               "count": 2,
+              "name": "Ghost Mushroom",
               "itemId": 8845
             },
             {
@@ -53,12 +2313,14 @@
           ]
         },
         {
-          "name": "Viridian Dye",
           "spellId": 1249632,
+          "category": "Reagents",
+          "itemId": 249431,
+          "name": "Viridian Dye",
           "reagents": [
             {
-              "name": "Stranglevine",
               "count": 2,
+              "name": "Stranglevine",
               "itemId": 249274
             },
             {
@@ -69,17 +2331,19 @@
           ]
         },
         {
-          "name": "Goblin Rocket Fuel",
           "spellId": 11456,
+          "category": "Reagents",
+          "itemId": 9061,
+          "name": "Goblin Rocket Fuel",
           "reagents": [
             {
-              "name": "Firebloom",
               "count": 1,
+              "name": "Firebloom",
               "itemId": 4625
             },
             {
-              "name": "Volatile Rum",
               "count": 1,
+              "name": "Volatile Rum",
               "itemId": 9260
             },
             {
@@ -91,8 +2355,10 @@
           ]
         },
         {
-          "name": "Stonescale Oil",
           "spellId": 17551,
+          "category": "Reagents",
+          "itemId": 13423,
+          "name": "Stonescale Oil",
           "reagents": [
             {
               "name": "Stonescale Eel",
@@ -108,30 +2374,34 @@
           ]
         },
         {
-          "name": "Fire Oil",
           "spellId": 7837,
+          "category": "Reagents",
+          "itemId": 6371,
+          "name": "Fire Oil",
           "reagents": [
             {
-              "name": "Firefin Snapper",
               "count": 2,
+              "name": "Firefin Snapper",
               "itemId": 6359,
               "icon": "inv_misc_monsterhead_01"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Magenta Dye",
           "spellId": 1249631,
+          "category": "Reagents",
+          "itemId": 249430,
+          "name": "Magenta Dye",
           "reagents": [
             {
-              "name": "Rosecap",
               "count": 2,
+              "name": "Rosecap",
               "itemId": 249424,
               "icon": "inv_scroll_03"
             },
@@ -144,26 +2414,31 @@
           ]
         },
         {
-          "name": "Blackmouth Oil",
           "spellId": 7836,
+          "category": "Reagents",
+          "itemId": 6370,
+          "name": "Blackmouth Oil",
           "reagents": [
             {
-              "name": "Oily Blackmouth",
               "count": 2,
+              "name": "Oily Blackmouth",
               "itemId": 6358,
               "icon": "inv_misc_monsterhead_04"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
-          ]
+          ],
+          "icon": "inv_drink_12"
         },
         {
-          "name": "Cerulean Dye",
           "spellId": 1249630,
+          "category": "Reagents",
+          "itemId": 249409,
+          "name": "Cerulean Dye",
           "reagents": [
             {
               "name": "Frilled Lichen",
@@ -172,16 +2447,18 @@
               "icon": "inv_scroll_03"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Sulfuric Acid",
           "spellId": 1249633,
+          "category": "Reagents",
+          "itemId": 249410,
+          "name": "Sulfuric Acid",
           "reagents": [
             {
               "name": "Pyrite",
@@ -190,25 +2467,27 @@
               "icon": "inv_scroll_03"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Superior Mana Potion",
           "spellId": 17553,
+          "category": "Recovery Potions",
+          "itemId": 13443,
+          "name": "Superior Mana Potion",
           "reagents": [
             {
-              "name": "Sungrass",
               "count": 2,
+              "name": "Sungrass",
               "itemId": 8838
             },
             {
-              "name": "Blindweed",
               "count": 2,
+              "name": "Blindweed",
               "itemId": 8839
             },
             {
@@ -219,12 +2498,14 @@
           ]
         },
         {
-          "name": "Dreamless Sleep Potion",
           "spellId": 15833,
+          "category": "Recovery Potions",
+          "itemId": 12190,
+          "name": "Dreamless Sleep Potion",
           "reagents": [
             {
-              "name": "Purple Lotus",
               "count": 3,
+              "name": "Purple Lotus",
               "itemId": 8831
             },
             {
@@ -235,18 +2516,20 @@
           ]
         },
         {
-          "name": "Greater Mana Potion",
           "spellId": 11448,
+          "category": "Recovery Potions",
+          "itemId": 6149,
+          "name": "Greater Mana Potion",
           "reagents": [
             {
-              "name": "Khadgar's Whisker",
               "count": 1,
+              "name": "Khadgar's Whisker",
               "itemId": 3358,
               "icon": "inv_misc_herb_08"
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -258,8 +2541,10 @@
           ]
         },
         {
-          "name": "Wildvine Potion",
           "spellId": 11458,
+          "category": "Recovery Potions",
+          "itemId": 9144,
+          "name": "Wildvine Potion",
           "reagents": [
             {
               "name": "Wildvine",
@@ -267,8 +2552,8 @@
               "itemId": 8153
             },
             {
-              "name": "Purple Lotus",
               "count": 1,
+              "name": "Purple Lotus",
               "itemId": 8831
             },
             {
@@ -279,18 +2564,20 @@
           ]
         },
         {
-          "name": "Mana Potion",
           "spellId": 3452,
+          "category": "Recovery Potions",
+          "itemId": 3827,
+          "name": "Mana Potion",
           "reagents": [
             {
-              "name": "Stranglekelp",
               "count": 1,
+              "name": "Stranglekelp",
               "itemId": 3820,
               "icon": "inv_misc_herb_11"
             },
             {
-              "name": "Kingsblood",
               "count": 1,
+              "name": "Kingsblood",
               "itemId": 3356,
               "icon": "inv_misc_herb_03"
             },
@@ -303,89 +2590,97 @@
           ]
         },
         {
-          "name": "Lesser Mana Potion",
           "spellId": 3173,
+          "category": "Recovery Potions",
+          "itemId": 3385,
+          "name": "Lesser Mana Potion",
           "reagents": [
             {
-              "name": "Mageroyal",
               "count": 1,
+              "name": "Mageroyal",
               "itemId": 785,
               "icon": "inv_jewelry_talisman_03"
             },
             {
-              "name": "Stranglekelp",
               "count": 1,
+              "name": "Stranglekelp",
               "itemId": 3820,
               "icon": "inv_misc_herb_11"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Minor Rejuvenation Potion",
           "spellId": 2332,
+          "category": "Recovery Potions",
+          "itemId": 2456,
+          "name": "Minor Rejuvenation Potion",
           "reagents": [
             {
-              "name": "Mageroyal",
               "count": 2,
+              "name": "Mageroyal",
               "itemId": 785,
               "icon": "inv_jewelry_talisman_03"
             },
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Minor Mana Potion",
           "spellId": 2331,
+          "category": "Recovery Potions",
+          "itemId": 2455,
+          "name": "Minor Mana Potion",
           "reagents": [
             {
-              "name": "Mageroyal",
               "count": 1,
+              "name": "Mageroyal",
               "itemId": 785,
               "icon": "inv_jewelry_talisman_03"
             },
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Limited Invulnerability Potion",
           "spellId": 3175,
+          "category": "Potions",
+          "itemId": 3387,
+          "name": "Limited Invulnerability Potion",
           "reagents": [
             {
-              "name": "Blindweed",
               "count": 2,
+              "name": "Blindweed",
               "itemId": 8839
             },
             {
-              "name": "Ghost Mushroom",
               "count": 1,
+              "name": "Ghost Mushroom",
               "itemId": 8845
             },
             {
@@ -396,8 +2691,33 @@
           ]
         },
         {
-          "name": "Lesser Stoneshield Potion",
+          "spellId": 1251753,
+          "category": "Potions",
+          "itemId": 250955,
+          "name": "Potion of Beast Slaying",
+          "reagents": [
+            {
+              "count": 2,
+              "name": "Gromsblood",
+              "itemId": 8846
+            },
+            {
+              "count": 2,
+              "name": "Plaguebloom",
+              "itemId": 13466
+            },
+            {
+              "count": 1,
+              "name": "Imbued Vial",
+              "itemId": 18256
+            }
+          ]
+        },
+        {
           "spellId": 4942,
+          "category": "Potions",
+          "itemId": 4623,
+          "name": "Lesser Stoneshield Potion",
           "reagents": [
             {
               "name": "Mithril Ore",
@@ -405,8 +2725,8 @@
               "itemId": 3858
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -418,18 +2738,20 @@
           ]
         },
         {
-          "name": "Magic Resistance Potion",
           "spellId": 11453,
+          "category": "Potions",
+          "itemId": 9036,
+          "name": "Magic Resistance Potion",
           "reagents": [
             {
-              "name": "Khadgar's Whisker",
               "count": 1,
+              "name": "Khadgar's Whisker",
               "itemId": 3358,
               "icon": "inv_misc_herb_08"
             },
             {
-              "name": "Purple Lotus",
               "count": 1,
+              "name": "Purple Lotus",
               "itemId": 8831
             },
             {
@@ -440,17 +2762,19 @@
           ]
         },
         {
-          "name": "Oil of Immolation",
           "spellId": 11451,
+          "category": "Potions",
+          "itemId": 8956,
+          "name": "Oil of Immolation",
           "reagents": [
             {
-              "name": "Firebloom",
               "count": 1,
+              "name": "Firebloom",
               "itemId": 4625
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -461,18 +2785,20 @@
           ]
         },
         {
-          "name": "Nature Protection Potion",
           "spellId": 7259,
+          "category": "Potions",
+          "itemId": 6052,
+          "name": "Nature Protection Potion",
           "reagents": [
             {
-              "name": "Liferoot",
               "count": 1,
+              "name": "Liferoot",
               "itemId": 3357,
               "icon": "inv_misc_root_02"
             },
             {
-              "name": "Stranglekelp",
               "count": 1,
+              "name": "Stranglekelp",
               "itemId": 3820,
               "icon": "inv_misc_herb_11"
             },
@@ -485,17 +2811,19 @@
           ]
         },
         {
-          "name": "Lesser Invisibility Potion",
           "spellId": 3448,
+          "category": "Potions",
+          "itemId": 3823,
+          "name": "Lesser Invisibility Potion",
           "reagents": [
             {
-              "name": "Fadeleaf",
               "count": 1,
+              "name": "Fadeleaf",
               "itemId": 3818
             },
             {
-              "name": "Wild Steelbloom",
               "count": 1,
+              "name": "Wild Steelbloom",
               "itemId": 3355,
               "icon": "inv_misc_flower_01"
             },
@@ -508,18 +2836,20 @@
           ]
         },
         {
-          "name": "Free Action Potion",
           "spellId": 6624,
+          "category": "Potions",
+          "itemId": 5634,
+          "name": "Free Action Potion",
           "reagents": [
             {
-              "name": "Blackmouth Oil",
               "count": 2,
+              "name": "Blackmouth Oil",
               "itemId": 6370,
               "icon": "inv_drink_12"
             },
             {
-              "name": "Stranglekelp",
               "count": 1,
+              "name": "Stranglekelp",
               "itemId": 3820,
               "icon": "inv_misc_herb_11"
             },
@@ -532,17 +2862,19 @@
           ]
         },
         {
-          "name": "Shadow Protection Potion",
           "spellId": 7256,
+          "category": "Potions",
+          "itemId": 6048,
+          "name": "Shadow Protection Potion",
           "reagents": [
             {
-              "name": "Grave Moss",
               "count": 1,
+              "name": "Grave Moss",
               "itemId": 3369
             },
             {
-              "name": "Kingsblood",
               "count": 1,
+              "name": "Kingsblood",
               "itemId": 3356,
               "icon": "inv_misc_herb_03"
             },
@@ -555,89 +2887,97 @@
           ]
         },
         {
-          "name": "Minor Magic Resistance Potion",
           "spellId": 3172,
+          "category": "Potions",
+          "itemId": 3384,
+          "name": "Minor Magic Resistance Potion",
           "reagents": [
             {
-              "name": "Mageroyal",
               "count": 3,
+              "name": "Mageroyal",
               "itemId": 785,
               "icon": "inv_jewelry_talisman_03"
             },
             {
-              "name": "Wild Steelbloom",
               "count": 1,
+              "name": "Wild Steelbloom",
               "itemId": 3355,
               "icon": "inv_misc_flower_01"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Holy Protection Potion",
           "spellId": 7255,
+          "category": "Potions",
+          "itemId": 6051,
+          "name": "Holy Protection Potion",
           "reagents": [
             {
-              "name": "Bruiseweed",
               "count": 1,
+              "name": "Bruiseweed",
               "itemId": 2453,
               "icon": "inv_misc_herb_01"
             },
             {
-              "name": "Swiftthistle",
               "count": 1,
+              "name": "Swiftthistle",
               "itemId": 2452,
               "icon": "inv_misc_herb_04"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Swim Speed Potion",
           "spellId": 7841,
+          "category": "Potions",
+          "itemId": 6372,
+          "name": "Swim Speed Potion",
           "reagents": [
             {
-              "name": "Swiftthistle",
               "count": 1,
+              "name": "Swiftthistle",
               "itemId": 2452,
               "icon": "inv_misc_herb_04"
             },
             {
-              "name": "Blackmouth Oil",
               "count": 1,
+              "name": "Blackmouth Oil",
               "itemId": 6370,
               "icon": "inv_drink_12"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Frenzy Potion",
           "spellId": 1251737,
+          "category": "Potions",
+          "itemId": 250940,
+          "name": "Frenzy Potion",
           "reagents": [
             {
-              "name": "Fadeleaf",
               "count": 2,
+              "name": "Fadeleaf",
               "itemId": 3818
             },
             {
-              "name": "Briarthorn",
               "count": 2,
+              "name": "Briarthorn",
               "itemId": 2450,
               "icon": "inv_misc_root_01"
             },
@@ -650,32 +2990,36 @@
           ]
         },
         {
-          "name": "Swiftness Potion",
           "spellId": 2335,
+          "category": "Potions",
+          "itemId": 2459,
+          "name": "Swiftness Potion",
           "reagents": [
             {
-              "name": "Swiftthistle",
               "count": 1,
+              "name": "Swiftthistle",
               "itemId": 2452,
               "icon": "inv_misc_herb_04"
             },
             {
-              "name": "Briarthorn",
               "count": 1,
+              "name": "Briarthorn",
               "itemId": 2450,
               "icon": "inv_misc_root_01"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Rage Potion",
           "spellId": 6617,
+          "category": "Potions",
+          "itemId": 5631,
+          "name": "Rage Potion",
           "reagents": [
             {
               "name": "Sharp Claw",
@@ -684,80 +3028,86 @@
               "icon": "inv_misc_monsterclaw_03"
             },
             {
-              "name": "Briarthorn",
               "count": 1,
+              "name": "Briarthorn",
               "itemId": 2450,
               "icon": "inv_misc_root_01"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Lesser Frenzy Potion",
           "spellId": 1251736,
+          "category": "Potions",
+          "itemId": 250939,
+          "name": "Lesser Frenzy Potion",
           "reagents": [
             {
-              "name": "Briarthorn",
               "count": 1,
+              "name": "Briarthorn",
               "itemId": 2450,
               "icon": "inv_misc_root_01"
             },
             {
-              "name": "Earthroot",
               "count": 2,
+              "name": "Earthroot",
               "itemId": 2449,
               "icon": "inv_misc_herb_07"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Lesser Spellblasting Potion",
           "spellId": 1251730,
+          "category": "Potions",
+          "itemId": 250933,
+          "name": "Lesser Spellblasting Potion",
           "reagents": [
             {
-              "name": "Mageroyal",
               "count": 1,
+              "name": "Mageroyal",
               "itemId": 785,
               "icon": "inv_jewelry_talisman_03"
             },
             {
-              "name": "Silverleaf",
               "count": 2,
+              "name": "Silverleaf",
               "itemId": 765,
               "icon": "inv_misc_herb_10"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Lesser Mender's Potion",
           "spellId": 1251742,
+          "category": "Potions",
+          "itemId": 250945,
+          "name": "Lesser Mender's Potion",
           "reagents": [
             {
-              "name": "Kingsblood",
               "count": 2,
+              "name": "Kingsblood",
               "itemId": 3356,
               "icon": "inv_misc_herb_03"
             },
             {
-              "name": "Liferoot",
               "count": 2,
+              "name": "Liferoot",
               "itemId": 3357,
               "icon": "inv_misc_root_02"
             },
@@ -770,41 +3120,45 @@
           ]
         },
         {
-          "name": "Minor Spellblasting Potion",
           "spellId": 1251729,
+          "category": "Potions",
+          "itemId": 250932,
+          "name": "Minor Spellblasting Potion",
           "reagents": [
             {
-              "name": "Silverleaf",
               "count": 1,
+              "name": "Silverleaf",
               "itemId": 765,
               "icon": "inv_misc_herb_10"
             },
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Elixir of Greater Defense",
           "spellId": 17554,
+          "category": "Elixirs",
+          "itemId": 13445,
+          "name": "Elixir of Greater Defense",
           "reagents": [
             {
-              "name": "Stonescale Oil",
               "count": 2,
+              "name": "Stonescale Oil",
               "itemId": 13423
             },
             {
-              "name": "Sungrass",
               "count": 1,
+              "name": "Sungrass",
               "itemId": 8838
             },
             {
@@ -815,17 +3169,19 @@
           ]
         },
         {
-          "name": "Elixir of Holy Power",
           "spellId": 26277,
+          "category": "Elixirs",
+          "itemId": 21546,
+          "name": "Elixir of Holy Power",
           "reagents": [
             {
-              "name": "Fire Oil",
               "count": 3,
+              "name": "Fire Oil",
               "itemId": 6371
             },
             {
-              "name": "Firebloom",
               "count": 3,
+              "name": "Firebloom",
               "itemId": 4625
             },
             {
@@ -836,33 +3192,14 @@
           ]
         },
         {
-          "name": "Elixir of Shadow Power",
           "spellId": 11476,
+          "category": "Elixirs",
+          "itemId": 9264,
+          "name": "Elixir of Shadow Power",
           "reagents": [
             {
-              "name": "Ghost Mushroom",
               "count": 3,
-              "itemId": 8845
-            },
-            {
-              "name": "Crystal Vial",
-              "count": 1,
-              "itemId": 8925
-            }
-          ]
-        },
-        {
-          "name": "Potion of Demon Slaying",
-          "spellId": 11477,
-          "reagents": [
-            {
-              "name": "Gromsblood",
-              "count": 1,
-              "itemId": 8846
-            },
-            {
               "name": "Ghost Mushroom",
-              "count": 1,
               "itemId": 8845
             },
             {
@@ -873,17 +3210,42 @@
           ]
         },
         {
-          "name": "Elixir of Greater Strength",
-          "spellId": 11472,
+          "spellId": 11477,
+          "category": "Elixirs",
+          "itemId": 9224,
+          "name": "Potion of Demon Slaying",
           "reagents": [
             {
-              "name": "Sungrass",
               "count": 1,
+              "name": "Gromsblood",
+              "itemId": 8846
+            },
+            {
+              "count": 1,
+              "name": "Ghost Mushroom",
+              "itemId": 8845
+            },
+            {
+              "name": "Crystal Vial",
+              "count": 1,
+              "itemId": 8925
+            }
+          ]
+        },
+        {
+          "spellId": 11472,
+          "category": "Elixirs",
+          "itemId": 9206,
+          "name": "Elixir of Greater Strength",
+          "reagents": [
+            {
+              "count": 1,
+              "name": "Sungrass",
               "itemId": 8838
             },
             {
-              "name": "Gromsblood",
               "count": 1,
+              "name": "Gromsblood",
               "itemId": 8846
             },
             {
@@ -894,17 +3256,19 @@
           ]
         },
         {
-          "name": "Elixir of Greater Agility",
           "spellId": 11467,
+          "category": "Elixirs",
+          "itemId": 9187,
+          "name": "Elixir of Greater Agility",
           "reagents": [
             {
-              "name": "Sungrass",
               "count": 1,
+              "name": "Sungrass",
               "itemId": 8838
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -915,17 +3279,19 @@
           ]
         },
         {
-          "name": "Arcane Elixir",
           "spellId": 11461,
+          "category": "Elixirs",
+          "itemId": 9155,
+          "name": "Arcane Elixir",
           "reagents": [
             {
-              "name": "Blindweed",
               "count": 1,
+              "name": "Blindweed",
               "itemId": 8839
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -936,17 +3302,19 @@
           ]
         },
         {
-          "name": "Elixir of Greater Intellect",
           "spellId": 11465,
+          "category": "Elixirs",
+          "itemId": 9179,
+          "name": "Elixir of Greater Intellect",
           "reagents": [
             {
-              "name": "Blindweed",
               "count": 1,
+              "name": "Blindweed",
               "itemId": 8839
             },
             {
-              "name": "Khadgar's Whisker",
               "count": 1,
+              "name": "Khadgar's Whisker",
               "itemId": 3358,
               "icon": "inv_misc_herb_08"
             },
@@ -958,18 +3326,20 @@
           ]
         },
         {
-          "name": "Elixir of Defense",
           "spellId": 11450,
+          "category": "Elixirs",
+          "itemId": 8951,
+          "name": "Elixir of Defense",
           "reagents": [
             {
-              "name": "Wild Steelbloom",
               "count": 1,
+              "name": "Wild Steelbloom",
               "itemId": 3355,
               "icon": "inv_misc_flower_01"
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -981,18 +3351,20 @@
           ]
         },
         {
-          "name": "Elixir of Agility",
           "spellId": 11449,
+          "category": "Elixirs",
+          "itemId": 8949,
+          "name": "Elixir of Agility",
           "reagents": [
             {
-              "name": "Stranglekelp",
               "count": 1,
+              "name": "Stranglekelp",
               "itemId": 3820,
               "icon": "inv_misc_herb_11"
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -1004,18 +3376,20 @@
           ]
         },
         {
-          "name": "Elixir of Lesser Fortitude",
           "spellId": 3450,
+          "category": "Elixirs",
+          "itemId": 3825,
+          "name": "Elixir of Lesser Fortitude",
           "reagents": [
             {
-              "name": "Wild Steelbloom",
               "count": 1,
+              "name": "Wild Steelbloom",
               "itemId": 3355,
               "icon": "inv_misc_flower_01"
             },
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
@@ -1027,18 +3401,20 @@
           ]
         },
         {
-          "name": "Elixir of Ogre Strength",
           "spellId": 3188,
+          "category": "Elixirs",
+          "itemId": 3391,
+          "name": "Elixir of Ogre Strength",
           "reagents": [
             {
-              "name": "Earthroot",
               "count": 1,
+              "name": "Earthroot",
               "itemId": 2449,
               "icon": "inv_misc_herb_07"
             },
             {
-              "name": "Kingsblood",
               "count": 1,
+              "name": "Kingsblood",
               "itemId": 3356,
               "icon": "inv_misc_herb_03"
             },
@@ -1051,17 +3427,19 @@
           ]
         },
         {
-          "name": "Elixir of Fire Power",
           "spellId": 7845,
+          "category": "Elixirs",
+          "itemId": 6373,
+          "name": "Elixir of Fire Power",
           "reagents": [
             {
-              "name": "Fire Oil",
               "count": 2,
+              "name": "Fire Oil",
               "itemId": 6371
             },
             {
-              "name": "Kingsblood",
               "count": 1,
+              "name": "Kingsblood",
               "itemId": 3356,
               "icon": "inv_misc_herb_03"
             },
@@ -1074,18 +3452,20 @@
           ]
         },
         {
-          "name": "Elixir of Lesser Defense",
           "spellId": 3177,
+          "category": "Elixirs",
+          "itemId": 3389,
+          "name": "Elixir of Lesser Defense",
           "reagents": [
             {
-              "name": "Wild Steelbloom",
               "count": 1,
+              "name": "Wild Steelbloom",
               "itemId": 3355,
               "icon": "inv_misc_flower_01"
             },
             {
-              "name": "Stranglekelp",
               "count": 1,
+              "name": "Stranglekelp",
               "itemId": 3820,
               "icon": "inv_misc_herb_11"
             },
@@ -1098,18 +3478,20 @@
           ]
         },
         {
-          "name": "Lesser Troll's Blood Elixir",
           "spellId": 3176,
+          "category": "Elixirs",
+          "itemId": 3388,
+          "name": "Lesser Troll's Blood Elixir",
           "reagents": [
             {
-              "name": "Bruiseweed",
               "count": 2,
+              "name": "Bruiseweed",
               "itemId": 2453,
               "icon": "inv_misc_herb_01"
             },
             {
-              "name": "Briarthorn",
               "count": 2,
+              "name": "Briarthorn",
               "itemId": 2450,
               "icon": "inv_misc_root_01"
             },
@@ -1119,35 +3501,40 @@
               "itemId": 3372,
               "icon": "inv_drink_06"
             }
-          ]
+          ],
+          "icon": "inv_potion_78"
         },
         {
-          "name": "Elixir of Wisdom",
           "spellId": 3171,
+          "category": "Elixirs",
+          "itemId": 3383,
+          "name": "Elixir of Wisdom",
           "reagents": [
             {
-              "name": "Mageroyal",
               "count": 1,
+              "name": "Mageroyal",
               "itemId": 785,
               "icon": "inv_jewelry_talisman_03"
             },
             {
-              "name": "Briarthorn",
               "count": 2,
+              "name": "Briarthorn",
               "itemId": 2450,
               "icon": "inv_misc_root_01"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Elixir of Giant Growth",
           "spellId": 8240,
+          "category": "Elixirs",
+          "itemId": 6662,
+          "name": "Elixir of Giant Growth",
           "reagents": [
             {
               "name": "Deviate Fish",
@@ -1156,32 +3543,34 @@
               "icon": "inv_misc_monsterhead_01"
             },
             {
-              "name": "Earthroot",
               "count": 1,
+              "name": "Earthroot",
               "itemId": 2449,
               "icon": "inv_misc_herb_07"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Elixir of Spirit",
           "spellId": 1250795,
+          "category": "Elixirs",
+          "itemId": 250346,
+          "name": "Elixir of Spirit",
           "reagents": [
             {
-              "name": "Khadgar's Whisker",
               "count": 3,
+              "name": "Khadgar's Whisker",
               "itemId": 3358,
               "icon": "inv_misc_herb_08"
             },
             {
-              "name": "Kingsblood",
               "count": 1,
+              "name": "Kingsblood",
               "itemId": 3356,
               "icon": "inv_misc_herb_03"
             },
@@ -1194,234 +3583,257 @@
           ]
         },
         {
-          "name": "Elixir of Minor Agility",
           "spellId": 3230,
+          "category": "Elixirs",
+          "itemId": 2457,
+          "name": "Elixir of Minor Agility",
           "reagents": [
             {
-              "name": "Swiftthistle",
               "count": 1,
+              "name": "Swiftthistle",
               "itemId": 2452,
               "icon": "inv_misc_herb_04"
             },
             {
-              "name": "Silverleaf",
               "count": 1,
+              "name": "Silverleaf",
               "itemId": 765,
               "icon": "inv_misc_herb_10"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Elixir of Minor Fortitude",
           "spellId": 2334,
+          "category": "Elixirs",
+          "itemId": 2458,
+          "name": "Elixir of Minor Fortitude",
           "reagents": [
             {
-              "name": "Earthroot",
               "count": 2,
+              "name": "Earthroot",
               "itemId": 2449,
               "icon": "inv_misc_herb_07"
             },
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Minor Troll's Blood Elixir",
           "spellId": 3170,
+          "category": "Elixirs",
+          "itemId": 3382,
+          "name": "Minor Troll's Blood Elixir",
           "reagents": [
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Earthroot",
               "count": 2,
+              "name": "Earthroot",
               "itemId": 2449,
               "icon": "inv_misc_herb_07"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Elixir of Minor Defense",
           "spellId": 7183,
+          "category": "Elixirs",
+          "itemId": 5997,
+          "name": "Elixir of Minor Defense",
           "reagents": [
             {
-              "name": "Silverleaf",
               "count": 1,
+              "name": "Silverleaf",
               "itemId": 765,
               "icon": "inv_misc_herb_10"
             },
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
-          ]
+          ],
+          "icon": "inv_potion_63"
         },
         {
-          "name": "Elixir of Minor Strength",
           "spellId": 2329,
+          "category": "Elixirs",
+          "itemId": 2454,
+          "name": "Elixir of Minor Strength",
           "reagents": [
             {
-              "name": "Earthroot",
               "count": 1,
+              "name": "Earthroot",
               "itemId": 2449,
               "icon": "inv_misc_herb_07"
             },
             {
-              "name": "Silverleaf",
               "count": 1,
+              "name": "Silverleaf",
               "itemId": 765,
               "icon": "inv_misc_herb_10"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Lesser Mageblood Elixir",
           "spellId": 1250789,
+          "category": "Elixirs",
+          "itemId": 250340,
+          "name": "Lesser Mageblood Elixir",
           "reagents": [
             {
-              "name": "Kingsblood",
               "count": 3,
+              "name": "Kingsblood",
               "itemId": 3356,
               "icon": "inv_misc_herb_03"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Minor Cleric's Elixir",
           "spellId": 1250779,
+          "category": "Elixirs",
+          "itemId": 250330,
+          "name": "Minor Cleric's Elixir",
           "reagents": [
             {
-              "name": "Mageroyal",
               "count": 2,
+              "name": "Mageroyal",
               "itemId": 785,
               "icon": "inv_jewelry_talisman_03"
             },
             {
-              "name": "Bruiseweed",
               "count": 1,
+              "name": "Bruiseweed",
               "itemId": 2453,
               "icon": "inv_misc_herb_01"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Elixir of Minor Spirit",
           "spellId": 1250793,
+          "category": "Elixirs",
+          "itemId": 250344,
+          "name": "Elixir of Minor Spirit",
           "reagents": [
             {
-              "name": "Earthroot",
               "count": 2,
+              "name": "Earthroot",
               "itemId": 2449,
               "icon": "inv_misc_herb_07"
             },
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Elixir of Minor Force",
           "spellId": 1245250,
+          "category": "Elixirs",
+          "itemId": 247755,
+          "name": "Elixir of Minor Force",
           "reagents": [
             {
-              "name": "Silverleaf",
               "count": 1,
+              "name": "Silverleaf",
               "itemId": 765,
               "icon": "inv_misc_herb_10"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Minor Arcane Elixir",
           "spellId": 1245246,
+          "category": "Elixirs",
+          "itemId": 247754,
+          "name": "Minor Arcane Elixir",
           "reagents": [
             {
-              "name": "Peacebloom",
               "count": 1,
+              "name": "Peacebloom",
               "itemId": 2447,
               "icon": "inv_misc_flower_02"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Draught of Detect Demon",
           "spellId": 11478,
+          "category": "Draughts",
+          "itemId": 9233,
+          "name": "Draught of Detect Demon",
           "reagents": [
             {
-              "name": "Gromsblood",
               "count": 2,
+              "name": "Gromsblood",
               "itemId": 8846
             },
             {
@@ -1432,12 +3844,14 @@
           ]
         },
         {
-          "name": "Draught of Detect Undead",
           "spellId": 11460,
+          "category": "Draughts",
+          "itemId": 9154,
+          "name": "Draught of Detect Undead",
           "reagents": [
             {
-              "name": "Arthas' Tears",
               "count": 1,
+              "name": "Arthas' Tears",
               "itemId": 8836
             },
             {
@@ -1448,8 +3862,10 @@
           ]
         },
         {
-          "name": "Draught of Greater Water Breathing",
           "spellId": 22808,
+          "category": "Draughts",
+          "itemId": 18294,
+          "name": "Draught of Greater Water Breathing",
           "reagents": [
             {
               "name": "Ichor of Undeath",
@@ -1457,8 +3873,8 @@
               "itemId": 7972
             },
             {
-              "name": "Purple Lotus",
               "count": 2,
+              "name": "Purple Lotus",
               "itemId": 8831
             },
             {
@@ -1469,17 +3885,19 @@
           ]
         },
         {
-          "name": "Catseye Draught",
           "spellId": 12609,
+          "category": "Draughts",
+          "itemId": 10592,
+          "name": "Catseye Draught",
           "reagents": [
             {
-              "name": "Goldthorn",
               "count": 1,
+              "name": "Goldthorn",
               "itemId": 3821
             },
             {
-              "name": "Fadeleaf",
               "count": 1,
+              "name": "Fadeleaf",
               "itemId": 3818
             },
             {
@@ -1491,18 +3909,20 @@
           ]
         },
         {
-          "name": "Draught of Detect Lesser Invisibility",
           "spellId": 3453,
+          "category": "Draughts",
+          "itemId": 3828,
+          "name": "Draught of Detect Lesser Invisibility",
           "reagents": [
             {
-              "name": "Khadgar's Whisker",
               "count": 1,
+              "name": "Khadgar's Whisker",
               "itemId": 3358,
               "icon": "inv_misc_herb_08"
             },
             {
-              "name": "Fadeleaf",
               "count": 1,
+              "name": "Fadeleaf",
               "itemId": 3818
             },
             {
@@ -1514,32 +3934,36 @@
           ]
         },
         {
-          "name": "Draught of Water Breathing",
           "spellId": 7179,
+          "category": "Draughts",
+          "itemId": 5996,
+          "name": "Draught of Water Breathing",
           "reagents": [
             {
-              "name": "Stranglekelp",
               "count": 1,
+              "name": "Stranglekelp",
               "itemId": 3820,
               "icon": "inv_misc_herb_11"
             },
             {
-              "name": "Blackmouth Oil",
               "count": 2,
+              "name": "Blackmouth Oil",
               "itemId": 6370,
               "icon": "inv_drink_12"
             },
             {
-              "name": "Empty Vial",
               "count": 1,
+              "name": "Empty Vial",
               "itemId": 3371,
               "icon": "inv_drink_06"
             }
           ]
         },
         {
-          "name": "Truesilver Bar",
           "spellId": 11480,
+          "category": "Lesser Transmutations",
+          "itemId": 6037,
+          "name": "Truesilver Bar",
           "reagents": [
             {
               "name": "Mithril Bar",
@@ -1549,8 +3973,10 @@
           ]
         },
         {
-          "name": "Gold Bar",
           "spellId": 11479,
+          "category": "Lesser Transmutations",
+          "itemId": 3577,
+          "name": "Gold Bar",
           "reagents": [
             {
               "name": "Iron Bar",
@@ -1560,12 +3986,32 @@
           ]
         },
         {
-          "name": "Arcanite Bar",
-          "spellId": 17187,
+          "spellId": 1317279,
+          "category": "Greater Transmutations",
+          "itemId": 251290,
+          "name": "Legionite Bar",
           "reagents": [
             {
-              "name": "Thorium Bar",
+              "name": "Heavy Thorium Bar",
               "count": 1,
+              "itemId": 251291
+            },
+            {
+              "name": "Fel Crystal",
+              "count": 1,
+              "itemId": 248819
+            }
+          ]
+        },
+        {
+          "spellId": 17187,
+          "category": "Greater Transmutations",
+          "itemId": 12360,
+          "name": "Arcanite Bar",
+          "reagents": [
+            {
+              "count": 1,
+              "name": "Thorium Bar",
               "itemId": 12359
             },
             {
@@ -1576,8 +4022,10 @@
           ]
         },
         {
-          "name": "Philosopher's Stone",
           "spellId": 11459,
+          "category": "Miscellaneous",
+          "itemId": 9149,
+          "name": "Philosopher's Stone",
           "reagents": [
             {
               "name": "Iron Bar",
@@ -1590,13 +4038,13 @@
               "itemId": 9262
             },
             {
-              "name": "Purple Lotus",
               "count": 4,
+              "name": "Purple Lotus",
               "itemId": 8831
             },
             {
-              "name": "Firebloom",
               "count": 4,
+              "name": "Firebloom",
               "itemId": 4625
             }
           ]
@@ -1606,269 +4054,452 @@
   ],
   "materials": [
     {
+      "bagCount": 1,
+      "name": "A Mangled Journal",
+      "bankCount": 0,
       "count": 1,
-      "name": "Berylline Pads",
-      "itemId": 4197,
-      "icon": "inv_shoulder_05"
+      "itemId": 11116
     },
     {
+      "bagCount": 1,
+      "name": "Arthas' Tears",
+      "bankCount": 0,
       "count": 1,
+      "itemId": 8836
+    },
+    {
+      "bagCount": 4,
+      "name": "Ashwood Seed",
+      "bankCount": 0,
+      "count": 4,
+      "itemId": 17036
+    },
+    {
+      "bagCount": 1,
+      "name": "Bear Flank",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 11409
+    },
+    {
+      "bagCount": 1,
+      "name": "Big-Belly Belt",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 286429,
+      "icon": "inv_belt_05"
+    },
+    {
+      "bagCount": 1,
+      "name": "Bloodcap",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 22434
+    },
+    {
+      "bagCount": 2,
+      "name": "Bloodpetal Sprout",
+      "bankCount": 0,
+      "count": 2,
+      "itemId": 11315
+    },
+    {
+      "bagCount": 3,
+      "name": "Blue Power Crystal",
+      "bankCount": 0,
+      "count": 3,
+      "itemId": 11184
+    },
+    {
+      "bagCount": 1,
+      "name": "Box of Empty Vials",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 10695
+    },
+    {
+      "bagCount": 1,
       "name": "Captain's Key",
+      "bankCount": 0,
+      "count": 1,
       "itemId": 9249
     },
     {
+      "bagCount": 1,
+      "name": "Curled Map Parchment",
+      "bankCount": 0,
       "count": 1,
-      "name": "Cloak of the Cult",
-      "itemId": 275050,
-      "icon": "inv_misc_cape_22"
+      "itemId": 11105
     },
     {
-      "count": 2,
+      "bagCount": 1,
+      "name": "Damaged Blue Crystal",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 280417
+    },
+    {
+      "bagCount": 1,
+      "name": "Document Box",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 274041
+    },
+    {
+      "bagCount": 1,
+      "name": "Dragonbreath Chili",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 12217
+    },
+    {
+      "bagCount": 9,
+      "name": "Dreamfoil",
+      "bankCount": 0,
+      "count": 9,
+      "itemId": 13463
+    },
+    {
+      "bagCount": 1,
+      "name": "Egg of Hakkar",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 10465
+    },
+    {
+      "bagCount": 25,
       "name": "Elixir of Greater Defense",
+      "bankCount": 0,
+      "count": 25,
       "itemId": 13445
     },
     {
-      "count": 2,
-      "name": "Elixir of Holy Power",
-      "itemId": 21546
-    },
-    {
+      "bagCount": 1,
+      "name": "Faded Photograph",
+      "bankCount": 0,
       "count": 1,
-      "name": "Embersilk Robes of the Sorcerer",
-      "itemId": 14234,
-      "icon": "inv_chest_cloth_25"
+      "itemId": 11108
     },
     {
-      "count": 6,
-      "name": "Encrusted Minerals",
-      "itemId": 9589
-    },
-    {
-      "count": 1,
-      "name": "Firebloom",
-      "itemId": 4625
-    },
-    {
-      "count": 6,
+      "bagCount": 2,
       "name": "Golden Sansam",
+      "bankCount": 0,
+      "count": 2,
       "itemId": 13464
     },
     {
-      "count": 1,
-      "name": "Greater Healing Potion",
-      "itemId": 1710
+      "bagCount": 2,
+      "name": "Gorishi Sting",
+      "bankCount": 0,
+      "count": 2,
+      "itemId": 22435
     },
     {
-      "count": 1,
+      "bagCount": 5,
+      "name": "Green Power Crystal",
+      "bankCount": 0,
+      "count": 5,
+      "itemId": 11185
+    },
+    {
+      "bagCount": 2,
+      "name": "Green Silk Pack",
+      "bankCount": 0,
+      "count": 2,
+      "itemId": 5764
+    },
+    {
+      "bagCount": 1,
       "name": "Hearthstone",
+      "bankCount": 0,
+      "count": 1,
       "itemId": 6948,
       "icon": "inv_misc_rune_01"
     },
     {
-      "count": 1,
+      "bagCount": 1,
       "name": "Intact Limbs",
+      "bankCount": 0,
+      "count": 1,
       "itemId": 268580,
       "icon": "inv_scroll_03"
     },
     {
-      "count": 3,
-      "name": "Kingsblood",
-      "itemId": 3356,
-      "icon": "inv_misc_herb_03"
+      "bagCount": 14,
+      "name": "Iron Bar",
+      "bankCount": 0,
+      "count": 14,
+      "itemId": 3575
     },
     {
+      "bagCount": 1,
+      "name": "Jinxed Hoodoo Kilt",
+      "bankCount": 0,
       "count": 1,
+      "itemId": 9474,
+      "icon": "inv_pants_05"
+    },
+    {
+      "bagCount": 1,
+      "name": "Laminated Scale Circlet",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 8752
+    },
+    {
+      "bagCount": 1,
       "name": "Lamora's Key",
+      "bankCount": 0,
+      "count": 1,
       "itemId": 268520
     },
     {
-      "count": 3,
-      "name": "Liferoot",
-      "itemId": 3357,
-      "icon": "inv_misc_root_02"
-    },
-    {
-      "count": 3,
-      "name": "Linen Cloth",
-      "itemId": 2589,
-      "icon": "inv_fabric_linen_01"
-    },
-    {
-      "count": 3,
-      "name": "Long Elegant Feather",
-      "itemId": 4589
-    },
-    {
-      "count": 17,
-      "name": "Maple Seed",
-      "itemId": 17034,
-      "icon": "inv_misc_food_02"
-    },
-    {
-      "count": 23,
-      "name": "Metallic Fragments",
-      "itemId": 9592
-    },
-    {
+      "bagCount": 1,
+      "name": "Large Compass",
+      "bankCount": 0,
       "count": 1,
-      "name": "Moonberry Juice",
-      "itemId": 1645
+      "itemId": 11104
     },
     {
+      "bagCount": 1,
+      "name": "Large Trophy Paw",
+      "bankCount": 0,
       "count": 1,
+      "itemId": 4584
+    },
+    {
+      "bagCount": 1,
+      "name": "Lion-headed Key",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 11106
+    },
+    {
+      "bagCount": 4,
+      "name": "Mageweave Cloth",
+      "bankCount": 0,
+      "count": 4,
+      "itemId": 4338
+    },
+    {
+      "bagCount": 32,
+      "name": "Morning Glory Dew",
+      "bankCount": 0,
+      "count": 32,
+      "itemId": 8766
+    },
+    {
+      "bagCount": 2,
+      "name": "Mountain Silversage",
+      "bankCount": 0,
+      "count": 2,
+      "itemId": 13465
+    },
+    {
+      "bagCount": 1,
       "name": "Pendant of Myzrael",
+      "bankCount": 0,
+      "count": 1,
       "itemId": 4614,
       "icon": "inv_jewelry_necklace_07"
     },
     {
-      "count": 1,
-      "name": "Perfect Deviate Scale",
-      "itemId": 6471
-    },
-    {
-      "count": 1,
+      "bagCount": 1,
       "name": "Philosopher's Stone",
+      "bankCount": 0,
+      "count": 1,
       "itemId": 9149
     },
     {
-      "count": 12,
-      "name": "Purple Lotus",
-      "itemId": 8831
+      "bagCount": 5,
+      "name": "Potion of Beast Slaying",
+      "bankCount": 0,
+      "count": 5,
+      "itemId": 250955
     },
     {
+      "bagCount": 1,
+      "name": "Praetorian Gloves",
+      "bankCount": 0,
       "count": 1,
-      "name": "Ranger Wristguards of the Whale",
-      "itemId": 7484,
-      "icon": "inv_bracer_09"
+      "itemId": 15184,
+      "icon": "inv_gauntlets_29"
     },
     {
+      "bagCount": 1,
+      "name": "Rageclaw Bracers",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 15380,
+      "icon": "inv_bracer_16"
+    },
+    {
+      "bagCount": 1,
+      "name": "Ranger Tunic",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 7477,
+      "icon": "inv_chest_leather_08"
+    },
+    {
+      "bagCount": 1,
+      "name": "Resplendent Cloak",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 14321,
+      "icon": "inv_misc_cape_08"
+    },
+    {
+      "bagCount": 1,
+      "name": "Righteous Boots",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 10068,
+      "icon": "inv_boots_01"
+    },
+    {
+      "bagCount": 1,
+      "name": "Ring of Subtlety",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 19038,
+      "icon": "inv_jewelry_ring_03"
+    },
+    {
+      "bagCount": 5,
+      "name": "Ritual Candle",
+      "bankCount": 0,
+      "count": 5,
+      "itemId": 12924
+    },
+    {
+      "bagCount": 20,
+      "name": "Roasted Quail",
+      "bankCount": 0,
       "count": 20,
-      "name": "Resilient Sinew",
-      "itemId": 9591
+      "itemId": 8952
     },
     {
+      "bagCount": 5,
+      "name": "Runecloth",
+      "bankCount": 0,
+      "count": 5,
+      "itemId": 14047
+    },
+    {
+      "bagCount": 1,
+      "name": "Scroll of Agility III",
+      "bankCount": 0,
       "count": 1,
-      "name": "Rosecap",
-      "itemId": 249424,
-      "icon": "inv_scroll_03"
+      "itemId": 4425
     },
     {
+      "bagCount": 2,
+      "name": "Silk Cloth",
+      "bankCount": 0,
       "count": 2,
-      "name": "Scroll of Intellect III",
-      "itemId": 4419
+      "itemId": 4306,
+      "icon": "inv_fabric_silk_01"
     },
     {
-      "count": 1,
-      "name": "Scroll of Protection III",
-      "itemId": 4421
-    },
-    {
-      "count": 2,
-      "name": "Scroll of Strength II",
-      "itemId": 2289
-    },
-    {
-      "count": 1,
-      "name": "Scroll: UPDOG",
-      "itemId": 213543
-    },
-    {
-      "count": 4,
-      "name": "Shiny Fish Scales",
-      "itemId": 17057
-    },
-    {
-      "count": 1,
+      "bagCount": 1,
       "name": "Snake Hoop",
+      "bankCount": 0,
+      "count": 1,
       "itemId": 6750,
       "icon": "inv_jewelry_ring_06"
     },
     {
+      "bagCount": 1,
+      "name": "Thaumaturgist Staff",
+      "bankCount": 0,
       "count": 1,
-      "name": "Southsea Mojo Boots",
-      "itemId": 20641,
-      "icon": "inv_boots_05"
+      "itemId": 15275,
+      "icon": "inv_staff_03"
     },
     {
+      "bagCount": 1,
+      "name": "Torch of Retribution",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 10515
+    },
+    {
+      "bagCount": 8,
+      "name": "Un'Goro Soil",
+      "bankCount": 0,
+      "count": 8,
+      "itemId": 11018
+    },
+    {
+      "bagCount": 20,
+      "name": "Wild Berries",
+      "bankCount": 0,
+      "count": 20,
+      "itemId": 17021
+    },
+    {
+      "bagCount": 1,
+      "name": "Wild Leather Helmet",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 8214,
+      "icon": "inv_helmet_10"
+    },
+    {
+      "bagCount": 1,
+      "name": "Wild Leather Shoulders",
+      "bankCount": 0,
+      "count": 1,
+      "itemId": 8210,
+      "icon": "inv_shoulder_18"
+    },
+    {
+      "bagCount": 2,
+      "name": "Wild Steelbloom",
+      "bankCount": 0,
       "count": 2,
-      "name": "Splintered Log",
-      "itemId": 9590
+      "itemId": 3355,
+      "icon": "inv_misc_flower_01"
     },
     {
-      "count": 1,
-      "name": "Staff of Lore",
-      "itemId": 10826,
-      "icon": "inv_staff_27"
-    },
-    {
-      "count": 6,
-      "name": "Sungrass",
-      "itemId": 8838
-    },
-    {
-      "count": 2,
-      "name": "Swollen Venom Sac",
-      "itemId": 255645
-    },
-    {
-      "count": 2,
-      "name": "Tel'Abim Banana",
-      "itemId": 4537,
-      "icon": "inv_misc_food_24"
-    },
-    {
-      "count": 1,
-      "name": "Thick Yeti Hide",
-      "itemId": 8973
-    },
-    {
-      "count": 3,
-      "name": "Undermine Clam Chowder",
-      "itemId": 16766
-    },
-    {
-      "count": 3,
-      "name": "Vibrant Plume",
-      "itemId": 5117
-    },
-    {
-      "count": 1,
-      "name": "Waylaid Crate: Apprentice Textiles",
-      "itemId": 248684
-    },
-    {
-      "count": 1,
-      "name": "Wildkin Muisek Vessel",
-      "itemId": 9618
-    },
-    {
-      "count": 4,
-      "name": "Wool Cloth",
-      "itemId": 2592,
-      "icon": "inv_fabric_wool_01"
+      "bagCount": 17,
+      "name": "Windblossom Berries",
+      "bankCount": 0,
+      "count": 17,
+      "itemId": 11950
     }
   ],
   "professionSkill": {
     "Cooking": {
+      "isSecondary": true,
+      "level": 8,
       "maxLevel": 75,
-      "level": 8
+      "skillLine": 185
     },
     "Alchemy": {
+      "isSecondary": false,
+      "level": 300,
       "maxLevel": 300,
-      "level": 278
+      "skillLine": 171
     },
     "Herbalism": {
+      "isSecondary": false,
+      "level": 300,
       "maxLevel": 300,
-      "level": 294
+      "skillLine": 182
     },
     "First Aid": {
+      "isSecondary": true,
+      "level": 25,
       "maxLevel": 75,
-      "level": 25
+      "skillLine": 129
     },
     "Fishing": {
+      "isSecondary": true,
+      "level": 1,
       "maxLevel": 75,
-      "level": 1
+      "skillLine": 356
     }
-  },
-  "_source": "C:\\Program Files (x86)\\World of Warcraft\\_forever_\\WTF\\Account\\TIFFANY1121\\91\\Kinato-Tyrnth\\SavedVariables\\TacoCrafts.lua"
+  }
 }
