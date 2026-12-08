@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""TacoCrafts converter: read the addon's SavedVariables Lua -> web JSON.
+"""TacoCrafts converter v2: read all characters' SavedVariables Lua -> data.json.
 
-Locates *Account/TIFFANY1121/SavedVariables/TacoCrafts.lua, parses the
-TacoCraftsDB global (a focused Lua literal parser -- our addon only emits
-tables, strings, numbers, booleans, nil), and writes data.json for the page.
+Scans every SavedVariables/TacoCrafts.lua under WoW Forever's WTF/Account tree,
+parses each character's TacoCraftsDB (supporting both v1.0 multi-profession and
+legacy v0.3 single-profession layouts), enriches item icons from forever_cache.json
+and icon_map.json, and writes a clean schema v2 data.json for tyrwaz.online.
 """
 import json
 import re
@@ -12,12 +13,13 @@ from pathlib import Path
 
 GAME_ROOT = Path(r"C:\Program Files (x86)\World of Warcraft\_forever_")
 WTF_ACCOUNT = GAME_ROOT / "WTF" / "Account"
-OUTPUT = Path(__file__).resolve().parent / "data.json"
+ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / "data.json"
+ICON_CACHE_PATH = ROOT / "forever_cache.json"
+ICON_MAP_PATH = ROOT / "icon_map.json"
+PRIMARY_CHARACTER = "Kinato"
 
 
-# ---------------------------------------------------------------------------
-# Focused Lua literal parser (handles exactly what TacoCraftsDB will contain)
-# ---------------------------------------------------------------------------
 class LuaParseError(ValueError):
     pass
 
@@ -25,46 +27,49 @@ class LuaParseError(ValueError):
 def parse_lua_literal(text: str):
     text = text.strip()
     pos = [0]
+    n = len(text)
 
     def err(msg):
         raise LuaParseError(f"{msg} at offset {pos[0]}: ...{text[pos[0]:pos[0]+30]}")
 
     def skip_ws():
-        while pos[0] < len(text):
+        while pos[0] < n:
             ch = text[pos[0]]
             if ch.isspace():
                 pos[0] += 1
-            elif ch == "--":  # comment
+            elif text[pos[0]:pos[0] + 2] == "--":
                 nl = text.find("\n", pos[0])
-                pos[0] = len(text) if nl == -1 else nl + 1
+                pos[0] = n if nl == -1 else nl + 1
             else:
                 break
 
     def parse_string():
-        # quoted string; handles escapes \" \\ \n \r \t \z
         quote = text[pos[0]]
         pos[0] += 1
         out = []
         while True:
-            if pos[0] >= len(text):
+            if pos[0] >= n:
                 err("unterminated string")
             ch = text[pos[0]]
             if ch == quote:
                 pos[0] += 1
                 return "".join(out)
-            if ch == "\\" and pos[0] + 1 < len(text):
+            if ch == "\\" and pos[0] + 1 < n:
                 nxt = text[pos[0] + 1]
                 esc = {"n": "\n", "r": "\r", "t": "\t", "\\": "\\", '"': '"', "'": "'"}
                 if nxt in esc:
-                    out.append(esc[nxt]); pos[0] += 2
+                    out.append(esc[nxt])
+                    pos[0] += 2
                 elif nxt == "z":
                     pos[0] += 2
-                    while pos[0] < len(text) and text[pos[0]].isspace():
+                    while pos[0] < n and text[pos[0]].isspace():
                         pos[0] += 1
                 else:
-                    out.append(nxt); pos[0] += 2
+                    out.append(nxt)
+                    pos[0] += 2
                 continue
-            out.append(ch); pos[0] += 1
+            out.append(ch)
+            pos[0] += 1
 
     def parse_number():
         m = re.match(r"-?[\d.eE+]+", text[pos[0]:])
@@ -77,20 +82,17 @@ def parse_lua_literal(text: str):
     def parse_table():
         pos[0] += 1  # {
         result = {}
-        order = []
         array_len = 0
-        next_index = 1  # implicit array index for bare positional entries
+        next_index = 1
         while True:
             skip_ws()
-            if pos[0] >= len(text):
+            if pos[0] >= n:
                 err("unterminated table")
             if text[pos[0]] == "}":
                 pos[0] += 1
                 break
             skip_ws()
-            key = None
             if text[pos[0]] == "[":
-                # [expr] = value  (usually ["string"] or [number])
                 pos[0] += 1
                 skip_ws()
                 if text[pos[0]] in ('"', "'"):
@@ -98,17 +100,16 @@ def parse_lua_literal(text: str):
                 else:
                     key = parse_number()
                 skip_ws()
-                if pos[0] >= len(text) or text[pos[0]] != "]":
+                if pos[0] >= n or text[pos[0]] != "]":
                     err("expected ] after key")
                 pos[0] += 1
                 skip_ws()
-                if pos[0] >= len(text) or text[pos[0]] != "=":
+                if pos[0] >= n or text[pos[0]] != "=":
                     err("expected = after key")
                 pos[0] += 1
                 skip_ws()
                 val = parse_value()
             else:
-                # bare positional entry: { ... }, 123, "str"  -> implicit next_index
                 key = next_index
                 val = parse_value()
             result[key] = val
@@ -116,18 +117,17 @@ def parse_lua_literal(text: str):
             if isinstance(key, int) and key == array_len + 1:
                 array_len = key
             skip_ws()
-            if pos[0] < len(text) and text[pos[0]] == ",":
+            if pos[0] < n and text[pos[0]] == ",":
                 pos[0] += 1
-            elif pos[0] < len(text) and text[pos[0]] == "}":
+            elif pos[0] < n and text[pos[0]] == "}":
                 continue
-        # if it's dense 1..n array, return as list
         if array_len == len(result):
             return [result[i + 1] for i in range(array_len)]
         return result
 
     def parse_value():
         skip_ws()
-        if pos[0] >= len(text):
+        if pos[0] >= n:
             err("unexpected end")
         ch = text[pos[0]]
         if ch == "{":
@@ -136,7 +136,6 @@ def parse_lua_literal(text: str):
             return parse_string()
         if ch.isdigit() or ch == "-":
             return parse_number()
-        # bare words: nil / true / false
         m = re.match(r"[A-Za-z_]+", text[pos[0]:])
         if m:
             w = m.group(0)
@@ -153,31 +152,7 @@ def parse_lua_literal(text: str):
     return parse_value()
 
 
-def find_and_parse_savedvar():
-    # Forever stores per-character SavedVariables under Account/<acct>/<realm>/<char>/SavedVariables/
-    # (e.g. <acct>/91/Kinato-Tyrnth/), plus account-wide at Account/<acct>/SavedVariables/.
-    # Search recursively and take the newest TacoCrafts.lua we find.
-    candidates = []
-    if WTF_ACCOUNT.exists():
-        for f in WTF_ACCOUNT.rglob("TacoCrafts.lua"):
-            candidates.append(f)
-    if not candidates:
-        print(f"ERROR: no TacoCrafts.lua found under {WTF_ACCOUNT}", file=sys.stderr)
-        print("  Load the addon in game, open the profession window, run /tacocrafts scan, then /reload or log out.", file=sys.stderr)
-        sys.exit(2)
-    path = max(candidates, key=lambda p: p.stat().st_mtime)
-    raw = path.read_text(encoding="utf-8", errors="replace")
-    m = re.search(r"TacoCraftsDB\s*=\s*", raw)
-    if not m:
-        print(f"ERROR: TacoCraftsDB not found in {path}", file=sys.stderr)
-        sys.exit(2)
-    body = raw[m.end():]
-    # stop at trailing ` }` plus whatever follows (comments) -- parse_lua stops at first top-level }
-    return parse_lua_literal(body), path
-
-
 def primitive(v):
-    # JSON-safe copy (drop nil/None that would break render)
     if v is None:
         return None
     if isinstance(v, dict):
@@ -187,47 +162,87 @@ def primitive(v):
     return v
 
 
-def build_export(db, src_path):
-    if db is None:
-        db = {}  # file parsed to nil (saved-var bug or never persisted) -> empty export
+def infer_char_realm_from_path(path: Path):
+    """Extract (character, realm) from .../<Char>-<Realm>/SavedVariables/TacoCrafts.lua."""
+    try:
+        folder = path.parent.parent.name
+        if "-" in folder:
+            char, realm = folder.split("-", 1)
+            return char.strip(), realm.strip()
+        return folder.strip(), ""
+    except Exception:
+        return None, ""
+
+
+def parse_savedvar_file(path: Path):
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"TacoCraftsDB\s*=\s*", raw)
+    if not m:
+        return None
+    return parse_lua_literal(raw[m.end():])
+
+
+def build_character_export(db, src_path: Path):
+    if not isinstance(db, dict):
+        return None
+
     meta = db.get("meta") or {}
-    prof = db.get("profession") or {}
+    path_char, path_realm = infer_char_realm_from_path(src_path)
+    character = meta.get("character") or path_char
+    realm = meta.get("realm") or path_realm or ""
+    prof_skill = db.get("professionSkill") or {}
     mats = db.get("materialsList") or []
-    profSkill = db.get("professionSkill") or {}
-    # if the addon didn't attach rank to the open profession, look it up by name
-    prof_level = prof.get("level")
-    prof_max = prof.get("maxLevel")
-    if (prof_level is None or prof_max is None) and prof.get("name") and profSkill.get(prof["name"]):
-        prof_level = profSkill[prof["name"]].get("level") or prof_level
-        prof_max = profSkill[prof["name"]].get("maxLevel") or prof_max
+
+    # Collect professions from v1.0 db.professions OR legacy v0.3 db.profession
+    raw_profs = {}
+    if isinstance(db.get("professions"), dict):
+        for pname, p in db["professions"].items():
+            if isinstance(p, dict) and p.get("recipes"):
+                raw_profs[p.get("name") or pname] = p
+    legacy_prof = db.get("profession")
+    if isinstance(legacy_prof, dict) and legacy_prof.get("recipes"):
+        pname = legacy_prof.get("name") or "Unknown"
+        if pname not in raw_profs:
+            raw_profs[pname] = legacy_prof
+
+    professions = []
+    for pname, prof in raw_profs.items():
+        level = prof.get("level")
+        max_level = prof.get("maxLevel")
+        if (level is None or max_level is None) and pname in prof_skill:
+            level = prof_skill[pname].get("level") or level
+            max_level = prof_skill[pname].get("maxLevel") or max_level
+        professions.append({
+            "name": pname,
+            "skillId": prof.get("skillId"),
+            "level": level,
+            "maxLevel": max_level,
+            "secondary": bool(prof.get("isSecondary")),
+            "scannedAt": prof.get("scannedAt") or meta.get("updated"),
+            "recipes": [primitive(r) for r in (prof.get("recipes") or []) if isinstance(r, dict)],
+        })
+
+    # Sort primary professions first, then alphabetically
+    professions.sort(key=lambda p: (p["secondary"], p["name"] or ""))
+
+    if not professions:
+        return None
+
     return {
-        "schema": 1,
-        "character": meta.get("character"),
-        "realm": meta.get("realm"),
+        "character": character,
+        "realm": realm,
         "faction": meta.get("faction"),
         "classKey": meta.get("classKey"),
         "updated": meta.get("updated"),
-        "professions": [
-            {
-                "name": prof.get("name"),
-                "skillId": prof.get("skillId"),
-                "level": prof_level,
-                "maxLevel": prof_max,
-                "secondary": bool(prof.get("isSecondary")),
-                "recipes": [primitive(r) for r in (prof.get("recipes") or [])],
-            }
-        ] if prof.get("recipes") else [],
-        "materials": [primitive(m) for m in mats if m and m.get("count")],
-        "professionSkill": primitive(profSkill),
-        "_source": str(src_path),
+        "bagsUpdated": meta.get("bagsUpdated"),
+        "bankUpdated": meta.get("bankUpdated"),
+        "addonVersion": meta.get("addonVersion"),
+        "professions": professions,
+        "materials": [primitive(m) for m in mats if isinstance(m, dict) and m.get("count")],
+        "professionSkill": primitive(prof_skill),
     }
 
 
-# itemId -> iconName sources: (1) the offline WoW Classic caches repo's Forever Cache.json
-# (official client, ~10k gear/drop items), and (2) icon_map.json -- manually-resolved from
-# Wowhead via resolve_icons.py for items the cache lacks (herbs, reagents, etc.).
-ICON_CACHE_PATH = Path(__file__).resolve().parent / "forever_cache.json"
-ICON_MAP_PATH = Path(__file__).resolve().parent / "icon_map.json"
 _ICON_MAP = None
 
 
@@ -237,52 +252,138 @@ def _icon_map():
         _ICON_MAP = {}
         try:
             if ICON_CACHE_PATH.exists():
-                for item in json.load(open(ICON_CACHE_PATH, encoding="utf-8")):
-                    if item.get("iconName") and item.get("itemId"):
-                        _ICON_MAP[item["itemId"]] = item["iconName"]
+                with open(ICON_CACHE_PATH, encoding="utf-8") as f:
+                    for item in json.load(f):
+                        if item.get("iconName") and item.get("itemId"):
+                            _ICON_MAP[str(int(item["itemId"]))] = item["iconName"]
         except Exception:
-            pass  # never fail the export over a missing cache
+            pass
         try:
             if ICON_MAP_PATH.exists():
-                for k, v in json.load(open(ICON_MAP_PATH, encoding="utf-8")).items():
-                    _ICON_MAP[int(k)] = v
+                with open(ICON_MAP_PATH, encoding="utf-8") as f:
+                    for k, v in json.load(f).items():
+                        _ICON_MAP[str(k)] = v
         except Exception:
             pass
     return _ICON_MAP
 
 
-def enrich_icons(export):
-    """Fill `icon` (bare filename, e.g. inv_potion_17) on every item with an itemId."""
+def enrich_character_icons(char_data):
     imap = _icon_map()
     if not imap:
-        return export
-    for p in export.get("professions", []):
+        return 0
+    assigned = 0
+    for p in char_data.get("professions", []):
         for r in p.get("recipes", []):
+            if not r.get("icon"):
+                iid = r.get("itemId")
+                sid = r.get("spellId")
+                found = None
+                if iid is not None and str(iid) in imap:
+                    found = imap[str(iid)]
+                elif sid is not None and f"spell:{sid}" in imap:
+                    found = imap[f"spell:{sid}"]
+                if found:
+                    r["icon"] = found
+                    assigned += 1
             for g in r.get("reagents", []):
-                if not g.get("icon") and g.get("itemId") in imap:
-                    g["icon"] = imap[g["itemId"]]
-    for m in export.get("materials", []):
-        if not m.get("icon") and m.get("itemId") in imap:
-            m["icon"] = imap[m["itemId"]]
-    return export
+                if not g.get("icon") and g.get("itemId") is not None and str(g["itemId"]) in imap:
+                    g["icon"] = imap[str(g["itemId"])]
+                    assigned += 1
+    for m in char_data.get("materials", []):
+        if not m.get("icon") and m.get("itemId") is not None and str(m["itemId"]) in imap:
+            m["icon"] = imap[str(m["itemId"])]
+            assigned += 1
+    return assigned
+
+
+def discover_savedvars():
+    if not WTF_ACCOUNT.exists():
+        return []
+    return sorted(WTF_ACCOUNT.rglob("TacoCrafts.lua"), key=lambda p: p.stat().st_mtime, reverse=True)
+
+
+def convert_all():
+    candidates = discover_savedvars()
+    if not candidates:
+        raise FileNotFoundError(
+            f"No TacoCrafts.lua found under {WTF_ACCOUNT}. "
+            "Open a profession in WoW Forever, then /reload or log out."
+        )
+
+    characters = []
+    seen_keys = set()
+    total_icons = 0
+
+    for path in candidates:
+        try:
+            db = parse_savedvar_file(path)
+            char_export = build_character_export(db, path)
+        except Exception as e:
+            print(f"Skipping {path}: {e}", file=sys.stderr)
+            continue
+        if not char_export:
+            continue
+        dedupe_key = (char_export["character"], char_export["realm"])
+        if dedupe_key in seen_keys:
+            continue
+        seen_keys.add(dedupe_key)
+        total_icons += enrich_character_icons(char_export)
+        characters.append(char_export)
+
+    if not characters:
+        raise RuntimeError(
+            "Found TacoCrafts SavedVariables, but none contain scanned recipes yet. "
+            "Open a profession window in-game, then /reload or log out."
+        )
+
+    # Sort so primary character (Kinato) is first, then most recently updated
+    characters.sort(
+        key=lambda c: (
+            0 if (c.get("character") or "").lower() == PRIMARY_CHARACTER.lower() else 1,
+            -(c.get("updated") or 0),
+            c.get("character") or "",
+        )
+    )
+
+    primary = characters[0]
+    latest_updated = max((c.get("updated") or 0) for c in characters)
+
+    export = {
+        "schema": 2,
+        "updated": latest_updated,
+        "primaryCharacter": primary["character"],
+        "characters": characters,
+        # Backward-compatible top-level mirror of primary character
+        "character": primary["character"],
+        "realm": primary["realm"],
+        "faction": primary["faction"],
+        "classKey": primary["classKey"],
+        "professions": primary["professions"],
+        "materials": primary["materials"],
+        "professionSkill": primary["professionSkill"],
+    }
+
+    OUTPUT.write_text(json.dumps(export, indent=2), encoding="utf-8")
+    return export, total_icons
 
 
 def main():
-    db, path = find_and_parse_savedvar()
-    export = build_export(db, path)
-    enrich_icons(export)
-    OUTPUT.write_text(json.dumps(export, indent=2), encoding="utf-8")
-    n_rec = sum(len(p["recipes"]) for p in export["professions"])
-    print(f"Read {path}")
+    try:
+        export, total_icons = convert_all()
+    except Exception as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        sys.exit(2)
+
     print(f"Written {OUTPUT}")
-    print(f"  char={export['character']} realm={export['realm']} class={export['classKey']}")
-    for p in export["professions"]:
-        print(f"  {p['name']}: {p['level']}/{p['maxLevel']} recipes={len(p['recipes'])}")
-    print(f"  materials={len(export['materials'])}")
-    imap = _icon_map()
-    n_icons = sum(1 for p in export["professions"] for r in p["recipes"] for g in r.get("reagents", []) if g.get("icon")) + \
-              sum(1 for m in export["materials"] if m.get("icon"))
-    print(f"  icons assigned from cache: {n_icons} ({len(imap)} in cache)")
+    print(f"  Characters exported: {len(export['characters'])}")
+    for c in export["characters"]:
+        profs = ", ".join(
+            f"{p['name']} ({p.get('level') or '?'}/{p.get('maxLevel') or '?'}, {len(p['recipes'])} recipes)"
+            for p in c["professions"]
+        )
+        print(f"  - {c['character']} ({c['realm'] or 'Forever'}): {profs} | {len(c['materials'])} materials")
+    print(f"  Icons enriched from cache: {total_icons}")
 
 
 if __name__ == "__main__":

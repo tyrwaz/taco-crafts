@@ -1,58 +1,70 @@
--- TacoCrafts.lua
--- Exports a character's learned recipes + on-hand materials to a SavedVariables
--- table that an out-of-game converter turns into JSON for a web page.
+-- TacoCrafts.lua (v1.0.0)
+-- World of Warcraft: Forever addon that automatically scans learned professions,
+-- recipes, reagents, and bag/bank materials into SavedVariablesPerCharacter (TacoCraftsDB).
 --
--- Data model cribbed from TradeSkillMaster's verified Forever calls:
---   C_TradeSkillUI.*       -> profession + recipes (Retail tier, confirmed on build 50504)
---   C_Container.*          -> bag/bank contents
--- This addon writes ONLY state to disk (no networking) and calls SaveVariables()
--- after each scan for mid-session freshness.
+-- Verified WoW Forever APIs:
+--   C_TradeSkillUI.*   -> professions, recipes, schematics, links
+--   C_Container.*      -> bags and bank tabs
+--   C_Item.*           -> item info and async item cache warming
+--   GetProfessions() / GetProfessionInfo() -> skill levels across all professions
+
+local ADDON_NAME = "TacoCrafts"
+local ADDON_VERSION = "1.0.0"
 
 local frame = CreateFrame("Frame")
-
--- SavedVariablesPerCharacter: <global> TacoCraftsDB. The global MUST hold the table or
--- SaveVariables() persists nil. `db` is resolved lazily — see ensureDB().
 local db
+local tradeSkillDebounce = nil
+local bagDebounce = nil
+local hookAttached = false
+local minimapButton = nil
 
--- Point db at the global, creating it if needed, and always keep the global non-nil
--- so SaveVariables() has a table to write. Safe to call any time after login.
+-- -----------------------------------------------------------------------------
+-- Helpers
+-- -----------------------------------------------------------------------------
 local function ensureDB()
-    if not db then db = TacoCraftsDB or {} end
+    if not db then
+        db = TacoCraftsDB or {}
+    end
     TacoCraftsDB = db
+    if not db.professions then db.professions = {} end
+    if not db.bagMaterials then db.bagMaterials = {} end
+    if not db.bankMaterials then db.bankMaterials = {} end
+    if not db.settings then db.settings = { minimapAngle = 220, hideMinimap = false } end
     return db
 end
 
--- tiny helper: safely peel a display name out of an item/recipe link like
--- "|cffa335ee|Hitem:123:...:0:0:..|h[Flask of Something]|h|r"
+local function tableCount(t)
+    if type(t) ~= "table" then return 0 end
+    local n = 0
+    for _ in pairs(t) do n = n + 1 end
+    return n
+end
+
 local function linkName(link)
-    if not link then return nil end
+    if not link or type(link) ~= "string" then return nil end
     return strmatch(link, "%|h%[([^%]]+)%]")
 end
 
--- Resolve an item's display name. TSM uses C_Item.GetItemInfo (modern table API, name is
--- the first return); the legacy global GetItemInfo(itemID) returns nil on Forever.
+local function linkItemID(link)
+    if not link or type(link) ~= "string" then return nil end
+    return tonumber(strmatch(link, "item:(%d+)"))
+end
+
 local function itemName(itemID)
+    if not itemID then return nil end
     if C_Item and C_Item.GetItemInfo then
-        local name = C_Item.GetItemInfo(itemID)
-        if name and type(name) == "string" then return name end
+        local ok, name = pcall(C_Item.GetItemInfo, itemID)
+        if ok and type(name) == "string" and name ~= "" then return name end
     end
     if GetItemInfo then
-        local name = GetItemInfo(itemID)
-        if type(name) == "string" then return name end
+        local ok, name = pcall(GetItemInfo, itemID)
+        if ok and type(name) == "string" and name ~= "" then return name end
     end
     return nil
 end
 
--- Normalise a texture reference to a bare lowercase icon filename (e.g.
--- "inv_potion_17") so the web page can render it via the Zamimg CDN
--- (https://wow.zamimg.com/images/wow/icons/large/<name>.jpg). Texture APIs
--- return a path like "Interface\\ICONS\\INV_Potion_17"; strip down to the
--- basename, drop any extension, lowercase it. A numeric fileDataID has no
--- Zamimg filename — return nil so callers can fall back instead.
 local function normalizeIcon(icon)
-    if not icon then return nil end
-    if type(icon) == "number" then return nil end
-    if type(icon) ~= "string" then return nil end
+    if not icon or type(icon) ~= "string" then return nil end
     icon = icon:gsub("\\", "/")
     local base = icon:match("([^/]+)$") or icon
     base = base:gsub("%.[^.]+$", "")
@@ -60,103 +72,158 @@ local function normalizeIcon(icon)
     return strlower(base)
 end
 
--- Resolve an item's ICON FILENAME (e.g. "inv_potion_17") so the web page can render it
--- via the public Blizzard/Wowhead CDN. GetItemIcon normally returns a path like
--- "Interface\\ICONS\\INV_Potion_17"; strip down to the bare filename.
 local function itemIcon(itemID)
-    local ok, icon = pcall(GetItemIcon, itemID)
-    if not ok or not icon then return nil end
-    return normalizeIcon(icon)
+    if not itemID then return nil, nil end
+    if C_Item and C_Item.GetItemIconByID then
+        local ok, icon = pcall(C_Item.GetItemIconByID, itemID)
+        if ok and icon then
+            if type(icon) == "string" then
+                local norm = normalizeIcon(icon)
+                if norm then return norm, nil end
+            elseif type(icon) == "number" and icon > 0 then
+                return nil, icon
+            end
+        end
+    end
+    if GetItemIcon then
+        local ok, icon = pcall(GetItemIcon, itemID)
+        if ok and icon then
+            if type(icon) == "string" then
+                local norm = normalizeIcon(icon)
+                if norm then return norm, nil end
+            elseif type(icon) == "number" and icon > 0 then
+                return nil, icon
+            end
+        end
+    end
+    return nil, nil
 end
 
--- Resolve a RECIPE's own icon (the one the profession UI shows for the spell).
--- Prefer the legacy GetSpellTexture, which returns a texture path string;
--- C_Spell.GetSpellTexture on retail builds returns a numeric fileDataID,
--- which has no Zamimg filename, so a string result from it is used and a
--- numeric one is ignored (caller falls back to the crafted item's icon).
 local function spellIcon(spellId)
-    local ok, tex = pcall(GetSpellTexture, spellId)
-    if ok and type(tex) == "string" then
-        local name = normalizeIcon(tex)
-        if name then return name end
+    if not spellId then return nil, nil end
+    if GetSpellTexture then
+        local ok, tex = pcall(GetSpellTexture, spellId)
+        if ok and tex then
+            if type(tex) == "string" then
+                local norm = normalizeIcon(tex)
+                if norm then return norm, nil end
+            elseif type(tex) == "number" and tex > 0 then
+                return nil, tex
+            end
+        end
     end
     if C_Spell and C_Spell.GetSpellTexture then
-        local ok2, tex2 = pcall(C_Spell.GetSpellTexture, spellId)
-        if ok2 and type(tex2) == "string" then return normalizeIcon(tex2) end
+        local ok, tex = pcall(C_Spell.GetSpellTexture, spellId)
+        if ok and tex then
+            if type(tex) == "string" then
+                local norm = normalizeIcon(tex)
+                if norm then return norm, nil end
+            elseif type(tex) == "number" and tex > 0 then
+                return nil, tex
+            end
+        end
     end
-    return nil
+    return nil, nil
 end
 
--- bag ranges (mirrors TSM Container.lua exactly: read live constants when available,
--- fall back to classic defaults):
---   bags:  BACKPACK_CONTAINER .. numBags   (numBags = NUM_BAG_SLOTS + reagent bags on retail/Forever)
---   bank:  bank tabs, scanned only while the bank frame is open
+local function printMsg(msg)
+    DEFAULT_CHAT_FRAME:AddMessage("|cffc2abf0[TacoCrafts]|r " .. tostring(msg))
+end
+
+-- Bag constants (Forever / Retail container layout with Classic fallbacks)
 local InventoryConstants = Constants and Constants.InventoryConstants
-local NUM_BAG_SLOTS       = NUM_BAG_SLOTS       or 4
-local NUM_REAGENT_BAGS    = (InventoryConstants and InventoryConstants.NumReagentBagSlots) or 0
-local NUM_BANK_BAGS       = (InventoryConstants and InventoryConstants.NumCharacterBankSlots) or NUM_BANKBAGSLOTS or 7
-local MAX_BANK_SLOTS      = MAX_BANK_SLOTS_PER_TAB or 98   -- retail bank tabs are flat; guard against huge per-tab iteration
-local BACKPACK            = BACKPACK_CONTAINER     -- 0
+local NUM_BAG_SLOTS    = NUM_BAG_SLOTS or 4
+local NUM_REAGENT_BAGS = (InventoryConstants and InventoryConstants.NumReagentBagSlots) or 0
+local NUM_BANK_BAGS    = (InventoryConstants and InventoryConstants.NumCharacterBankSlots) or NUM_BANKBAGSLOTS or 7
+local MAX_BANK_SLOTS   = MAX_BANK_SLOTS_PER_TAB or 98
+local BACKPACK         = BACKPACK_CONTAINER or 0
 
 -- -----------------------------------------------------------------------------
--- Recipe scanning (profession window must be open)
+-- Skill levels across all learned professions
 -- -----------------------------------------------------------------------------
-local function scanProfession()
+local function scanProfessionSkills()
     ensureDB()
-    -- diagnostics: record why a scan bails so the user can report it precisely
-    db.lastScan = { reason = nil, at = time(), n = nil }
+    db.professionSkill = {}
+    if not GetProfessions or not GetProfessionInfo then return end
+
+    local profIDs = { GetProfessions() }
+    for idx, profID in ipairs(profIDs) do
+        if profID then
+            local ok, pname, _, level, maxLevel, _, _, skillLine = pcall(GetProfessionInfo, profID)
+            if ok and pname and level then
+                db.professionSkill[pname] = {
+                    level = level,
+                    maxLevel = maxLevel,
+                    skillLine = skillLine,
+                    isSecondary = (idx >= 3),
+                }
+            end
+        end
+    end
+end
+
+-- -----------------------------------------------------------------------------
+-- Recipe scanning (runs automatically when a profession window is open)
+-- -----------------------------------------------------------------------------
+local function scanProfession(silent)
+    ensureDB()
+    db.lastScan = { reason = nil, at = time(), n = nil, profession = nil }
+
     local function bail(reason)
         db.lastScan.reason = reason
         return false
     end
 
     if not C_TradeSkillUI then return bail("no C_TradeSkillUI") end
+
     local ok, base = pcall(C_TradeSkillUI.GetBaseProfessionInfo)
     if not ok then return bail("GetBaseProfessionInfo error: " .. tostring(base)) end
-    if not base then return bail("GetBaseProfessionInfo nil") end
-    if not base.profession then return bail("base.profession nil") end
-    if not (C_TradeSkillUI.IsTradeSkillReady and C_TradeSkillUI.IsTradeSkillReady()) then
+    if not base or not base.profession then return bail("profession window not open") end
+
+    if C_TradeSkillUI.IsTradeSkillReady and not C_TradeSkillUI.IsTradeSkillReady() then
         return bail("profession not ready")
     end
 
-    -- Only learned recipes: clear any "show unlearned" filter (TSM ClearFilters pattern)
-    if C_TradeSkillUI.SetShowLearned then C_TradeSkillUI.SetShowLearned(true) end
-    if C_TradeSkillUI.SetShowUnlearned then C_TradeSkillUI.SetShowUnlearned(false) end
-    if C_TradeSkillUI.SetOnlyShowMakeableRecipes then C_TradeSkillUI.SetOnlyShowMakeableRecipes(false) end
+    -- Save current filter states? Clear unlearned filter so we capture all learned recipes.
+    if C_TradeSkillUI.SetShowLearned then pcall(C_TradeSkillUI.SetShowLearned, true) end
+    if C_TradeSkillUI.SetShowUnlearned then pcall(C_TradeSkillUI.SetShowUnlearned, false) end
+    if C_TradeSkillUI.SetOnlyShowMakeableRecipes then pcall(C_TradeSkillUI.SetOnlyShowMakeableRecipes, false) end
 
     local okRecipes, recipeIDs = pcall(function()
-        -- TSM calls this with a reusable context table; mirror the verified convention
         local ctx = {}
         C_TradeSkillUI.GetFilteredRecipeIDs(ctx)
         return ctx
     end)
     if not okRecipes then return bail("GetFilteredRecipeIDs error: " .. tostring(recipeIDs)) end
-    if not recipeIDs then return bail("GetFilteredRecipeIDs nil") end
-    if #recipeIDs == 0 then return bail("recipe list empty") end
+    if not recipeIDs or #recipeIDs == 0 then return bail("recipe list empty") end
 
+    scanProfessionSkills()
+
+    local profName = base.professionName or base.parentProfessionName or "Unknown"
+    local skillEntry = db.professionSkill and db.professionSkill[profName]
     local profession = {
-        name = base.professionName or base.parentProfessionName or "Unknown",
+        name = profName,
         skillId = base.profession,
-        level = nil, maxLevel = nil,
-        isSecondary = false,
+        level = (skillEntry and skillEntry.level) or base.skillLevel,
+        maxLevel = (skillEntry and skillEntry.maxLevel) or base.maxSkillLevel,
+        isSecondary = (skillEntry and skillEntry.isSecondary) or false,
+        scannedAt = time(),
         recipes = {},
     }
 
-    -- skill rank: read ALL professions' skill via GetProfessions()/GetProfessionInfo()
-    -- (TSM's PlayerProfessions.lua verified pattern). TSM records every profession
-    -- independently — do the same, then match to this one by name in the converter.
-    -- GetProfessions() returns VARARGS (one scalar id per profession); pack first.
-    db.professionSkill = {}
-    local profIDs = { GetProfessions() }
-    for _, profID in ipairs(profIDs) do
-        local pname, _, level, maxLevel, _, _, skillId = GetProfessionInfo(profID)
-        if pname and level then
-            db.professionSkill[pname] = { level = level, maxLevel = maxLevel }
-            if pname == profession.name then
-                profession.level = level
-                profession.maxLevel = maxLevel
+    local categoryCache = {}
+    local function getCategoryName(catID)
+        if not catID then return nil end
+        if categoryCache[catID] ~= nil then return categoryCache[catID] or nil end
+        if C_TradeSkillUI.GetCategoryInfo then
+            local okCat, catInfo = pcall(C_TradeSkillUI.GetCategoryInfo, catID)
+            if okCat and catInfo and catInfo.name then
+                categoryCache[catID] = catInfo.name
+                return catInfo.name
             end
         end
+        categoryCache[catID] = false
+        return nil
     end
 
     for _, spellIdRaw in ipairs(recipeIDs) do
@@ -165,76 +232,110 @@ local function scanProfession()
             local recipe = {
                 spellId = spellId,
                 name = nil,
+                itemId = nil,
                 icon = nil,
+                category = nil,
                 reagents = {},
             }
-            -- recipe name from the crafted-item link (what a guildmate reads)
-            local okLink, itemLink = pcall(C_TradeSkillUI.GetRecipeItemLink, spellId)
-            if okLink and itemLink then
-                recipe.name = linkName(itemLink)
-            end
-            if not recipe.name then
-                -- some recipes (salvage/chants) expose a recipe link instead
-                local okRl, recipeLink = pcall(C_TradeSkillUI.GetRecipeLink, spellId)
-                if okRl and recipeLink then recipe.name = linkName(recipeLink) end
-            end
 
-            -- recipe icon for the web page: the profession UI's own spell icon
-            -- first, then the crafted item's icon (for potions/elixirs that is
-            -- the same potion icon). Either way it is a Zamimg filename like
-            -- "inv_potion_17"; nil here means the page falls back to its
-            -- spellId map, then to the category flask.
-            recipe.icon = spellIcon(spellId)
-            if not recipe.icon and okLink and itemLink then
-                local craftedItemID = tonumber(strmatch(itemLink, "item:(%d+)"))
-                if craftedItemID then recipe.icon = itemIcon(craftedItemID) end
-            end
-
-            -- reagents from the schematic
-            local okSch, sch = pcall(C_TradeSkillUI.GetRecipeSchematic, spellId, false, nil)
-            if okSch and sch and sch.reagentSlotSchematics then
-                for _, slot in ipairs(sch.reagentSlotSchematics) do
-                    -- keep only REQUIRED basic reagents (skip quality/finishing/optional),
-                    -- mirroring TSM's private.IsRegularMat
-                    local isBasic = slot.reagentType and slot.reagentType == Enum.CraftingReagentType.Basic
-                    local isReqSlot = slot.dataSlotType and (
-                        slot.dataSlotType == Enum.TradeskillSlotDataType.Reagent
-                        or slot.dataSlotType == Enum.TradeskillSlotDataType.ModifiedReagent)
-                    if isBasic and isReqSlot and slot.reagents and slot.reagents[1] and slot.reagents[1].itemID then
-                        local itemID = slot.reagents[1].itemID
-                        local reagent = { itemId = itemID, name = nil, icon = itemIcon(itemID), count = slot.quantityRequired or 1 }
-                        reagent.name = itemName(itemID)
-                        if not reagent.name then
-                            -- fallback: pull from a reagent item link if present
-                            local rItem = slot.reagents[1]
-                            if rItem.itemLink then reagent.name = linkName(rItem.itemLink) end
-                        end
-                        tinsert(recipe.reagents, reagent)
+            -- Recipe metadata (category / name fallback)
+            if C_TradeSkillUI.GetRecipeInfo then
+                local okInfo, rInfo = pcall(C_TradeSkillUI.GetRecipeInfo, spellId)
+                if okInfo and rInfo then
+                    if rInfo.categoryID then
+                        recipe.category = getCategoryName(rInfo.categoryID)
+                    end
+                    if rInfo.name and rInfo.name ~= "" then
+                        recipe.name = rInfo.name
                     end
                 end
             end
-            -- recipe always included even if schematic unavailable (name may still resolve)
+
+            -- Crafted item link (preferred display name + itemId)
+            local okLink, itemLink = pcall(C_TradeSkillUI.GetRecipeItemLink, spellId)
+            if okLink and itemLink then
+                local ln = linkName(itemLink)
+                if ln then recipe.name = ln end
+                recipe.itemId = linkItemID(itemLink)
+            end
+
+            if not recipe.name and C_TradeSkillUI.GetRecipeLink then
+                local okRl, recipeLink = pcall(C_TradeSkillUI.GetRecipeLink, spellId)
+                if okRl and recipeLink then
+                    recipe.name = linkName(recipeLink)
+                end
+            end
+
+            -- Icon: spell texture first, then crafted item icon, then rInfo.icon
+            local iconStr, iconFid = spellIcon(spellId)
+            if not iconStr and recipe.itemId then
+                local iStr, iFid = itemIcon(recipe.itemId)
+                iconStr = iStr or iconStr
+                iconFid = iFid or iconFid
+            end
+            recipe.icon = iconStr
+            if iconFid then
+                recipe.iconFileId = iconFid
+            end
+
+            -- Required basic reagents from schematic
+            local okSch, sch = pcall(C_TradeSkillUI.GetRecipeSchematic, spellId, false, nil)
+            if okSch and sch and sch.reagentSlotSchematics then
+                if not recipe.itemId and sch.outputItemID then
+                    recipe.itemId = sch.outputItemID
+                    if not recipe.icon then
+                        recipe.icon = itemIcon(recipe.itemId)
+                    end
+                end
+                for _, slot in ipairs(sch.reagentSlotSchematics) do
+                    local isBasic = slot.reagentType and Enum and Enum.CraftingReagentType
+                        and slot.reagentType == Enum.CraftingReagentType.Basic
+                    local isReqSlot = slot.dataSlotType and Enum and Enum.TradeskillSlotDataType and (
+                        slot.dataSlotType == Enum.TradeskillSlotDataType.Reagent
+                        or slot.dataSlotType == Enum.TradeskillSlotDataType.ModifiedReagent
+                    )
+                    if isBasic and isReqSlot and slot.reagents and slot.reagents[1] and slot.reagents[1].itemID then
+                        local rItem = slot.reagents[1]
+                        local itemID = rItem.itemID
+                        local rName = itemName(itemID)
+                        if not rName and rItem.itemLink then
+                            rName = linkName(rItem.itemLink)
+                        end
+                        tinsert(recipe.reagents, {
+                            itemId = itemID,
+                            name = rName,
+                            icon = itemIcon(itemID),
+                            count = slot.quantityRequired or 1,
+                        })
+                    end
+                end
+            end
+
             tinsert(profession.recipes, recipe)
         end
     end
 
+    -- Store per-profession so multiple professions coexist cleanly!
+    db.professions[profName] = profession
+    -- Keep legacy single field updated for backward compatibility
     db.profession = profession
     db.lastScan.n = #profession.recipes
+    db.lastScan.profession = profName
     db.lastScan.reason = nil
+
+    if not silent then
+        printMsg(string.format("Scanned %s (%d recipes).", profName, #profession.recipes))
+    end
     return true
 end
 
 -- -----------------------------------------------------------------------------
--- Material scanning (bags always; bank only while bank frame is open)
+-- Material scanning (bags + remembered bank stock)
 -- -----------------------------------------------------------------------------
-local function scanMaterials()
-    ensureDB()
-    local mats = {}
-
-    -- Resolve an item's display name: the container's item link embeds it (same reliable
-    -- source the recipe scanner uses). GetItemInfo(itemID) by itself often returns nil.
+local function scanBagRange(firstBag, lastBag, maxSlotsPerBag)
+    local found = {}
     local function matName(bag, slot, itemID)
-        if C_Container.GetContainerItemLink then
+        if C_Container and C_Container.GetContainerItemLink then
             local link = C_Container.GetContainerItemLink(bag, slot)
             local name = linkName(link)
             if name then return name end
@@ -242,72 +343,117 @@ local function scanMaterials()
         return itemName(itemID)
     end
 
-    -- enumerate all bags (0 = backpack, then bags 1..NUM_BAG_SLOTS, then reagent bags)
-    local numBags = BACKPACK + NUM_BAG_SLOTS + NUM_REAGENT_BAGS
-    for bag = BACKPACK, numBags do
-        local numSlots = C_Container.GetContainerNumSlots(bag)
+    for bag = firstBag, lastBag do
+        local numSlots = C_Container and C_Container.GetContainerNumSlots(bag) or 0
+        if maxSlotsPerBag and numSlots > maxSlotsPerBag then
+            numSlots = maxSlotsPerBag
+        end
         for slot = 1, numSlots do
             local itemID = C_Container.GetContainerItemID(bag, slot)
             if itemID then
                 local info = C_Container.GetContainerItemInfo(bag, slot)
-                -- bank tab items are one-per-slot (stack 1); reagent/haggle bags are normal stacks
-                local count = info and info.stackCount or 1
+                local count = (info and info.stackCount) or 1
                 if count <= 0 then count = 1 end
-                local entry = mats[itemID]
+                local entry = found[itemID]
                 if entry then
                     entry.count = entry.count + count
                 else
-                    mats[itemID] = { itemId = itemID, name = matName(bag, slot, itemID), icon = itemIcon(itemID), count = count }
+                    found[itemID] = {
+                        itemId = itemID,
+                        name = matName(bag, slot, itemID),
+                        icon = itemIcon(itemID),
+                        count = count,
+                    }
                 end
             end
         end
     end
+    return found
+end
 
-    -- bank tabs (retail: one bag index per tab, flat slots), only while the bank frame is open
-    local bankOpen = BankFrame and BankFrame:IsShown() or false
+local function mergeMaterials()
+    ensureDB()
+    local merged = {}
+
+    local function addSource(src, fieldName)
+        if not src then return end
+        for itemID, m in pairs(src) do
+            local entry = merged[itemID]
+            if entry then
+                entry.count = entry.count + (m.count or 0)
+                entry[fieldName] = (entry[fieldName] or 0) + (m.count or 0)
+                if not entry.name and m.name then entry.name = m.name end
+                if not entry.icon and m.icon then entry.icon = m.icon end
+            else
+                merged[itemID] = {
+                    itemId = itemID,
+                    name = m.name,
+                    icon = m.icon,
+                    count = m.count or 0,
+                    bagCount = (fieldName == "bagCount") and (m.count or 0) or 0,
+                    bankCount = (fieldName == "bankCount") and (m.count or 0) or 0,
+                }
+            end
+        end
+    end
+
+    addSource(db.bagMaterials, "bagCount")
+    addSource(db.bankMaterials, "bankCount")
+    db.materials = merged
+end
+
+local function scanMaterials(includeBankIfOpen)
+    ensureDB()
+    if not C_Container then return false end
+
+    local numBags = BACKPACK + NUM_BAG_SLOTS + NUM_REAGENT_BAGS
+    db.bagMaterials = scanBagRange(BACKPACK, numBags, nil)
+    db.bagsUpdated = time()
+
+    local bankOpen = includeBankIfOpen and BankFrame and BankFrame:IsShown() or false
     if bankOpen then
-        local firstBankBag = BACKPACK + NUM_BAG_SLOTS + NUM_REAGENT_BAGS + 1
-        for bag = firstBankBag, firstBankBag + NUM_BANK_BAGS - 1 do
-            local numSlots = math.min(C_Container.GetContainerNumSlots(bag), MAX_BANK_SLOTS)
-            for slot = 1, numSlots do
-                local itemID = C_Container.GetContainerItemID(bag, slot)
-                if itemID then
-                    local info = C_Container.GetContainerItemInfo(bag, slot)
-                    local count = info and info.stackCount or 1
-                    if count <= 0 then count = 1 end
-                    local entry = mats[itemID]
-                    if entry then
-                        entry.count = entry.count + count
-                    else
-                        mats[itemID] = { itemId = itemID, name = matName(bag, slot, itemID), icon = itemIcon(itemID), count = count }
-                    end
-                end
-            end
-        end
+        local firstBankBag = numBags + 1
+        db.bankMaterials = scanBagRange(firstBankBag, firstBankBag + NUM_BANK_BAGS - 1, MAX_BANK_SLOTS)
+        db.bankUpdated = time()
     end
 
-    db.materials = mats
+    mergeMaterials()
+    return true
 end
 
 -- -----------------------------------------------------------------------------
--- Meta
+-- Metadata & JSON-friendly sorted materials list
 -- -----------------------------------------------------------------------------
 local function buildMeta()
     ensureDB()
+    local realm = GetRealmName and GetRealmName() or ""
+    if (not realm or realm == "") and GetNormalizedRealmName then
+        realm = GetNormalizedRealmName() or ""
+    end
+
     db.meta = {
+        addonVersion = ADDON_VERSION,
         updated = time(),
+        bagsUpdated = db.bagsUpdated,
+        bankUpdated = db.bankUpdated,
         character = UnitName("player"),
-        realm = GetRealmName(),
+        realm = realm,
         faction = UnitFactionGroup and UnitFactionGroup("player") or nil,
         classKey = UnitClass and select(2, UnitClass("player")) or nil,
     }
-    -- convert materials hash -> array for clean JSON output
+
     db.materialsList = {}
     if db.materials then
         for itemID, m in pairs(db.materials) do
-            tinsert(db.materialsList, { itemId = itemID, name = m.name, icon = m.icon, count = m.count })
+            tinsert(db.materialsList, {
+                itemId = itemID,
+                name = m.name,
+                icon = m.icon,
+                count = m.count,
+                bagCount = m.bagCount or 0,
+                bankCount = m.bankCount or 0,
+            })
         end
-        -- deterministic order: species name, then itemId
         sort(db.materialsList, function(a, b)
             if a.name ~= b.name then return (a.name or "") < (b.name or "") end
             return a.itemId < b.itemId
@@ -316,193 +462,339 @@ local function buildMeta()
 end
 
 -- -----------------------------------------------------------------------------
--- Missing-name recovery (0.3): item info loads asynchronously after a reload.
--- A scan taken on a cold cache gets nil names from C_Item.GetItemInfo /
--- GetItemInfo for most items (only recently-touched items are cached), and
--- the SavedVariables then ship nameless reagents/materials to the web page.
--- So after every scan: ask the client to load the missing items, and
--- re-resolve names when they arrive (ITEM_INFO_RECEIVED) plus on a short
--- delay, saving whenever anything was fixed. Names already present are
--- never touched, so a warm-cache scan costs nothing here.
+-- Async missing-name recovery (warms cold item cache after /reload)
 -- -----------------------------------------------------------------------------
+local function iterAllItemEntries(fn)
+    if db.professions then
+        for _, prof in pairs(db.professions) do
+            if prof.recipes then
+                for _, r in ipairs(prof.recipes) do
+                    if r.reagents then
+                        for _, g in ipairs(r.reagents) do fn(g) end
+                    end
+                end
+            end
+        end
+    end
+    if db.bagMaterials then for _, m in pairs(db.bagMaterials) do fn(m) end end
+    if db.bankMaterials then for _, m in pairs(db.bankMaterials) do fn(m) end end
+    if db.materials then for _, m in pairs(db.materials) do fn(m) end end
+end
+
 local function resolveMissingNames()
     ensureDB()
     local fixed = false
-    local function fix(entry)
+    iterAllItemEntries(function(entry)
         if entry and not entry.name and entry.itemId then
             local name = itemName(entry.itemId)
-            if name then entry.name = name; fixed = true end
+            if name then
+                entry.name = name
+                fixed = true
+            end
         end
-    end
-    if db.profession and db.profession.recipes then
-        for _, r in ipairs(db.profession.recipes) do
-            if r.reagents then for _, g in ipairs(r.reagents) do fix(g) end end
-        end
-    end
-    if db.materials then for _, m in pairs(db.materials) do fix(m) end end
+    end)
     if fixed then
         pcall(buildMeta)
-        pcall(SaveVariables)
     end
     return fixed
 end
 
 local function requestMissingNames()
     ensureDB()
-    local function req(entry)
-        if entry and not entry.name and entry.itemId and C_Item and C_Item.RequestLoadItemDataByID then
+    if not (C_Item and C_Item.RequestLoadItemDataByID) then return end
+    local requested = {}
+    iterAllItemEntries(function(entry)
+        if entry and not entry.name and entry.itemId and not requested[entry.itemId] then
+            requested[entry.itemId] = true
             pcall(C_Item.RequestLoadItemDataByID, entry.itemId)
         end
-    end
-    if db.profession and db.profession.recipes then
-        for _, r in ipairs(db.profession.recipes) do
-            if r.reagents then for _, g in ipairs(r.reagents) do req(g) end end
-        end
-    end
-    if db.materials then for _, m in pairs(db.materials) do req(m) end end
+    end)
 end
 
--- After a scan, give the item cache a moment to warm up, then fill in any
--- names that were nil at scan time (and request loads for the rest).
 local function scheduleNameRecovery()
     requestMissingNames()
     C_Timer.After(2, function() pcall(resolveMissingNames) end)
     C_Timer.After(6, function() pcall(resolveMissingNames) end)
 end
 
+-- -----------------------------------------------------------------------------
+-- Minimap button (draggable, zero external dependencies)
+-- -----------------------------------------------------------------------------
+local function updateMinimapPosition()
+    if not minimapButton then return end
+    local angle = math.rad((db and db.settings and db.settings.minimapAngle) or 220)
+    local radius = 80
+    local x = math.cos(angle) * radius
+    local y = math.sin(angle) * radius
+    minimapButton:ClearAllPoints()
+    minimapButton:SetPoint("CENTER", Minimap, "CENTER", x, y)
+end
+
+local function createMinimapButton()
+    if minimapButton or not Minimap then return end
+    ensureDB()
+
+    local btn = CreateFrame("Button", "TacoCraftsMinimapButton", Minimap)
+    btn:SetSize(31, 31)
+    btn:SetFrameStrata("MEDIUM")
+    btn:SetFrameLevel(8)
+    btn:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+
+    local overlay = btn:CreateTexture(nil, "OVERLAY")
+    overlay:SetSize(53, 53)
+    overlay:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+    overlay:SetPoint("TOPLEFT")
+
+    local bg = btn:CreateTexture(nil, "BACKGROUND")
+    bg:SetSize(20, 20)
+    bg:SetTexture("Interface\\Minimap\\UI-Minimap-Background")
+    bg:SetPoint("CENTER")
+
+    local icon = btn:CreateTexture(nil, "ARTWORK")
+    icon:SetSize(18, 18)
+    icon:SetTexture("Interface\\ICONS\\INV_Potion_17")
+    icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    icon:SetPoint("CENTER")
+
+    btn:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    btn:RegisterForDrag("LeftButton")
+
+    btn:SetScript("OnDragStart", function(self)
+        self:LockHighlight()
+        self:SetScript("OnUpdate", function()
+            local mx, my = Minimap:GetCenter()
+            local cx, cy = GetCursorPosition()
+            local scale = Minimap:GetEffectiveScale()
+            cx, cy = cx / scale, cy / scale
+            local angle = math.deg(math.atan2(cy - my, cx - mx))
+            db.settings.minimapAngle = angle
+            updateMinimapPosition()
+        end)
+    end)
+
+    btn:SetScript("OnDragStop", function(self)
+        self:UnlockHighlight()
+        self:SetScript("OnUpdate", nil)
+    end)
+
+    btn:SetScript("OnClick", function(_, button)
+        if button == "LeftButton" then
+            local profOk = scanProfession(true)
+            scanMaterials(true)
+            scanProfessionSkills()
+            buildMeta()
+            scheduleNameRecovery()
+            if profOk and db.lastScan and db.lastScan.profession then
+                printMsg(string.format("Synced %s (%d recipes) + %d materials. /reload or log out to save to disk.",
+                    db.lastScan.profession, db.lastScan.n or 0, tableCount(db.materials)))
+            else
+                printMsg(string.format("Synced %d materials (open a profession window to scan recipes). /reload or log out to save.",
+                    tableCount(db.materials)))
+            end
+        else
+            TacoCraftsDebug()
+        end
+    end)
+
+    btn:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+        GameTooltip:AddLine("TacoCrafts v" .. ADDON_VERSION, 0.76, 0.67, 0.94)
+        local profCount = 0
+        if db.professions then
+            for pname, p in pairs(db.professions) do
+                profCount = profCount + 1
+                local count = p.recipes and #p.recipes or 0
+                local skillStr = (p.level and p.maxLevel) and string.format(" (%d/%d)", p.level, p.maxLevel) or ""
+                GameTooltip:AddDoubleLine(pname .. skillStr, count .. " recipes", 1, 1, 1, 0.5, 0.85, 0.55)
+            end
+        end
+        if profCount == 0 then
+            GameTooltip:AddLine("Open any profession window to auto-scan.", 0.8, 0.8, 0.8)
+        end
+        GameTooltip:AddDoubleLine("Bags + Bank items", tostring(tableCount(db.materials)), 0.85, 0.85, 0.9, 1, 1, 1)
+        if db.bankUpdated then
+            GameTooltip:AddLine("Bank cached (re-open bank to refresh)", 0.6, 0.8, 0.6)
+        else
+            GameTooltip:AddLine("Open your bank once to include bank mats", 0.9, 0.75, 0.4)
+        end
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine("Left-Click: Scan now  |  Right-Click: Debug info", 0.7, 0.7, 0.7)
+        GameTooltip:AddLine("Drag: Move button", 0.6, 0.6, 0.6)
+        GameTooltip:Show()
+    end)
+
+    btn:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+
+    minimapButton = btn
+    updateMinimapPosition()
+    if db.settings.hideMinimap then
+        btn:Hide()
+    end
+end
+
+-- -----------------------------------------------------------------------------
+-- Debug & Slash commands
+-- -----------------------------------------------------------------------------
 function TacoCraftsDebug()
+    ensureDB()
     pcall(buildMeta)
     local out = {}
-    tinsert(out, string.format("TacoCrafts | class=%s char=%s realm=%s",
-        (db.meta and db.meta.classKey) or "?",
+    tinsert(out, string.format("TacoCrafts v%s | %s (%s) realm=%s",
+        ADDON_VERSION,
         (db.meta and db.meta.character) or "?",
-        (db.meta and db.meta.realm) or "?"))
-    tinsert(out, string.format("profession=%s skill=%s/%s isSecondary=%s",
-        (db.profession and db.profession.name) or "none",
-        (db.profession and tostring(db.profession.level)) or "?",
-        (db.profession and tostring(db.profession.maxLevel)) or "?",
-        (db.profession and tostring(db.profession.isSecondary)) or "?"))
-    if db.professionSkill then
-        for pn, info in pairs(db.professionSkill) do
-            tinsert(out, string.format("  skill(%s)=%s/%s", pn, tostring(info.level), tostring(info.maxLevel)))
+        (db.meta and db.meta.classKey) or "?",
+        (db.meta and db.meta.realm ~= "" and db.meta.realm) or "auto"))
+
+    local pCount = 0
+    if db.professions then
+        for pname, p in pairs(db.professions) do
+            pCount = pCount + 1
+            tinsert(out, string.format("  %s: %s/%s | %d recipes",
+                pname, tostring(p.level or "?"), tostring(p.maxLevel or "?"), p.recipes and #p.recipes or 0))
         end
     end
-    if db.profession and db.profession.recipes then
-        tinsert(out, string.format("recipes=%d", #db.profession.recipes))
-        for i = 1, math.min(#db.profession.recipes, 5) do
-            local r = db.profession.recipes[i]
-            tinsert(out, string.format("  #%d id=%d name=%s", i, r.spellId, tostring(r.name)))
-        end
+    if pCount == 0 then
+        tinsert(out, "  No professions scanned yet (open a profession window).")
     end
-    tinsert(out, string.format("materials=%d", db.materials and table_size(db.materials) or 0))
+
+    tinsert(out, string.format("  Materials: %d total (%d bag, %d bank)",
+        tableCount(db.materials), tableCount(db.bagMaterials), tableCount(db.bankMaterials)))
+
     if db.lastScan then
         if db.lastScan.reason then
-            tinsert(out, string.format("LAST SCAN BAILED: %s", db.lastScan.reason))
+            tinsert(out, "  Last scan note: " .. db.lastScan.reason)
         elseif db.lastScan.n then
-            tinsert(out, string.format("last scan OK: %d recipes", db.lastScan.n))
-        else
-            tinsert(out, "last scan: attempted, no result recorded")
+            tinsert(out, string.format("  Last scan OK: %s (%d recipes)", tostring(db.lastScan.profession or "?"), db.lastScan.n))
         end
-    else
-        tinsert(out, "last scan: never ran (event/hook didn't fire)")
     end
-    print(table.concat(out, "\n"))
-    return true -- return value (not nil) so /run macros don't error
+
+    for _, line in ipairs(out) do
+        printMsg(line)
+    end
+    return true
 end
 
 SLASH_TACOCRAFTS1 = "/tacocrafts"
+SLASH_TACOCRAFTS2 = "/tc"
 SlashCmdList["TACOCRAFTS"] = function(msg)
-    local key = strlower(strtrim(msg))
-    if key == "debug" then
+    ensureDB()
+    local key = strlower(strtrim(msg or ""))
+    if key == "debug" or key == "status" then
         TacoCraftsDebug()
     elseif key == "scan" then
-        -- run synchronously so we get a definitive answer about the scan path
-        local profOk = pcall(scanProfession)
-        local matsOk = pcall(scanMaterials)
-        pcall(buildMeta)
-        pcall(SaveVariables)
-        -- item info may still be loading after a reload; fill in any names
-        -- that came back nil once the cache warms up
-        pcall(scheduleNameRecovery)
-        print("TacoCrafts: scan ran. profOk=" .. tostring(profOk) .. " matsOk=" .. tostring(matsOk))
-        if db.lastScan and db.lastScan.reason then
-            print("TacoCrafts: scan bail reason: " .. db.lastScan.reason)
+        local profOk = scanProfession(false)
+        scanMaterials(true)
+        scanProfessionSkills()
+        buildMeta()
+        scheduleNameRecovery()
+        if not profOk and db.lastScan and db.lastScan.reason then
+            printMsg("Materials scanned. Profession note: " .. db.lastScan.reason)
         end
-        print("TacoCrafts: run /tacocrafts debug to see captured data.")
+    elseif key == "minimap" then
+        db.settings.hideMinimap = not db.settings.hideMinimap
+        if minimapButton then
+            if db.settings.hideMinimap then minimapButton:Hide() else minimapButton:Show() end
+        end
+        printMsg("Minimap button " .. (db.settings.hideMinimap and "hidden." or "shown."))
+    elseif key == "reset" then
+        TacoCraftsDB = {}
+        db = nil
+        ensureDB()
+        buildMeta()
+        printMsg("Cleared saved data for this character.")
     else
-        print("TacoCrafts: /tacocrafts scan | debug")
+        printMsg("Commands: /tc scan | /tc debug | /tc minimap | /tc reset")
     end
 end
 
 -- -----------------------------------------------------------------------------
--- Events
+-- ProfessionsFrame hook & Events
 -- -----------------------------------------------------------------------------
--- Forever (confirmed by TSM's Scanner.lua lines 120-125) fires TRADE_SKILL_LIST_UPDATE,
--- NOT the classic TRADE_SKILL_SHOW / TRADE_SKILL_UPDATE. Register the Forever event,
--- plus a fallback on TRADE_SKILL_SHOW and a ProfessionsFrame hook to catch the book opening.
+local function triggerProfessionScan()
+    if tradeSkillDebounce then
+        tradeSkillDebounce:Cancel()
+        tradeSkillDebounce = nil
+    end
+    tradeSkillDebounce = C_Timer.NewTimer(0.4, function()
+        tradeSkillDebounce = nil
+        local ok = pcall(scanProfession, false)
+        pcall(scanMaterials, true)
+        pcall(buildMeta)
+        if ok then
+            pcall(scheduleNameRecovery)
+        end
+    end)
+end
+
+local function ensureProfessionsHook()
+    if hookAttached then return end
+    if C_AddOns and not C_AddOns.IsAddOnLoaded("Blizzard_Professions") then
+        pcall(C_AddOns.LoadAddOn, "Blizzard_Professions")
+    end
+    if ProfessionsFrame then
+        hookAttached = true
+        ProfessionsFrame:HookScript("OnShow", triggerProfessionScan)
+    end
+end
+
+frame:RegisterEvent("ADDON_LOADED")
+frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 frame:RegisterEvent("TRADE_SKILL_LIST_UPDATE")
 frame:RegisterEvent("TRADE_SKILL_UPDATE")
 frame:RegisterEvent("TRADE_SKILL_SHOW")
+frame:RegisterEvent("BAG_UPDATE_DELAYED")
 frame:RegisterEvent("BANKFRAME_OPENED")
 frame:RegisterEvent("PLAYER_LOGOUT")
 frame:RegisterEvent("ITEM_INFO_RECEIVED")
 
--- Ensure the Professions-book OnShow hook is attached. The frame doesn't exist until
--- Blizzard_ProfessionsBook is loaded, and that only happens when you open the book —
--- so LoadAddOn it (TSM's pattern) and retry until the frame appears.
-local hookAttached = false
-local function ensureProfessionsHook()
-    if hookAttached then return end
-    if C_AddOns and not C_AddOns.IsAddOnLoaded("Blizzard_ProfessionsBook") then
-        pcall(C_AddOns.LoadAddOn, "Blizzard_ProfessionsBook")
-    end
-    if ProfessionsFrame then
-        hookAttached = true
-        ProfessionsFrame:HookScript("OnShow", function()
-            if tradeSkillDebounce then tradeSkillDebounce:Cancel() end
-            tradeSkillDebounce = C_Timer.After(0.3, function()
-                pcall(scanProfession)
-                pcall(buildMeta)
-                pcall(SaveVariables)
-            end)
-        end)
-    else
-        -- frame not up yet; try again shortly
-        C_Timer.After(2, ensureProfessionsHook)
-    end
-end
-
-local tradeSkillDebounce = nil
-frame:SetScript("OnEvent", function(self, event, arg1)
-    if event == "ADDON_LOADED" and arg1 == "TacoCrafts" then
-        -- saved vars load after this file runs; ensureDB points db at the global
+frame:SetScript("OnEvent", function(_, event, arg1)
+    if event == "ADDON_LOADED" and arg1 == ADDON_NAME then
         ensureDB()
+        -- Migrate legacy v0.3 single db.profession into db.professions
+        if db.profession and db.profession.name and not db.professions[db.profession.name] then
+            db.professions[db.profession.name] = db.profession
+        end
         pcall(buildMeta)
-        ensureProfessionsHook()
+        pcall(createMinimapButton)
+        pcall(ensureProfessionsHook)
         return
     end
 
-    if event == "ITEM_INFO_RECEIVED" then
-        -- an item we asked the client to load is ready; fill in any names
-        -- that were nil at scan time and persist if anything changed
+    if event == "PLAYER_ENTERING_WORLD" then
+        ensureDB()
+        pcall(createMinimapButton)
+        pcall(ensureProfessionsHook)
+        C_Timer.After(2, function()
+            pcall(scanProfessionSkills)
+            pcall(scanMaterials, false)
+            pcall(buildMeta)
+        end)
+    elseif event == "ITEM_INFO_RECEIVED" then
         pcall(resolveMissingNames)
     elseif event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_UPDATE" or event == "TRADE_SKILL_LIST_UPDATE" then
-        -- debounce: scanning costs frame time, avoid doing it on every partial refresh
-        if tradeSkillDebounce then tradeSkillDebounce:Cancel() end
-        tradeSkillDebounce = C_Timer.After(0.3, function()
-            pcall(scanProfession)
+        pcall(ensureProfessionsHook)
+        triggerProfessionScan()
+    elseif event == "BAG_UPDATE_DELAYED" then
+        if bagDebounce then
+            bagDebounce:Cancel()
+            bagDebounce = nil
+        end
+        bagDebounce = C_Timer.NewTimer(1.0, function()
+            bagDebounce = nil
+            pcall(scanMaterials, true)
             pcall(buildMeta)
-            pcall(SaveVariables)
-            pcall(scheduleNameRecovery)
         end)
     elseif event == "BANKFRAME_OPENED" then
-        pcall(scanMaterials)
-        pcall(buildMeta)
-        pcall(SaveVariables)
+        C_Timer.After(0.4, function()
+            pcall(scanMaterials, true)
+            pcall(buildMeta)
+            printMsg("Bank inventory updated (" .. tableCount(db.bankMaterials) .. " distinct bank items).")
+        end)
     elseif event == "PLAYER_LOGOUT" then
-        -- final guaranteed snapshot on logout
-        pcall(scanMaterials)
+        pcall(scanProfessionSkills)
+        pcall(scanMaterials, true)
         pcall(buildMeta)
-        pcall(SaveVariables)
     end
 end)
